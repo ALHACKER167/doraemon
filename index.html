@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doraemon — Petualangan Lengkap</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #07090F;
+    --bg-card: #0F1420;
+    --bg-panel: #131929;
+    --bg-hover: #1a2235;
+    --gold: #F5C842;
+    --gold-dim: #c9a530;
+    --teal: #00D4FF;
+    --blue-soft: #4A90E2;
+    --white: #F0F4FF;
+    --white-dim: #8892A4;
+    --border: rgba(245,200,66,0.15);
+    --border-soft: rgba(255,255,255,0.07);
+    --doraemon-blue: #1E90FF;
+    --nobita-cream: #F5DEB3;
+    --shizuka-pink: #FF69B4;
+    --gian-red: #DC143C;
+    --suneo-purple: #9370DB;
+    --dorami-yellow: #FFD700;
+    --shadow-gold: 0 0 30px rgba(245,200,66,0.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-deep);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(7,9,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--doraemon-blue), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 0 20px rgba(30,144,255,0.4);
+  }
+  .logo-text {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900; font-size: 22px;
+    background: linear-gradient(90deg, var(--gold), var(--teal));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .logo-sub { font-size: 11px; color: var(--white-dim); letter-spacing: 2px; text-transform: uppercase; }
+
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .ep-badge {
+    background: linear-gradient(135deg, var(--gold), #e0a020);
+    color: #000; font-size: 11px; font-weight: 800;
+    padding: 4px 10px; border-radius: 20px; letter-spacing: 0.5px;
+  }
+  .menu-btn {
+    display: none;
+    background: none; border: none; cursor: pointer;
+    color: var(--white); font-size: 22px;
+    padding: 4px 8px;
+  }
+
+  /* ── LAYOUT ── */
+  .app-wrapper {
+    display: flex;
+    padding-top: 64px;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 300px; min-width: 300px;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border-soft);
+    height: calc(100vh - 64px);
+    position: sticky; top: 64px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition: transform 0.3s ease;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .sidebar-header {
+    padding: 20px 20px 12px;
+    border-bottom: 1px solid var(--border-soft);
+    position: sticky; top: 0;
+    background: var(--bg-panel);
+    z-index: 5;
+  }
+  .sidebar-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .ep-count { font-size: 11px; color: var(--white-dim); margin-top: 2px; }
+
+  .ep-list { padding: 10px 12px; }
+  .ep-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 3px;
+    border: 1px solid transparent;
+  }
+  .ep-item:hover {
+    background: var(--bg-hover);
+    border-color: var(--border);
+  }
+  .ep-item.active {
+    background: rgba(245,200,66,0.08);
+    border-color: rgba(245,200,66,0.3);
+  }
+  .ep-num {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: var(--bg-deep);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--white-dim);
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .ep-item.active .ep-num {
+    background: linear-gradient(135deg, var(--gold), #e0a020);
+    color: #000;
+  }
+  .ep-info { flex: 1; min-width: 0; }
+  .ep-title-sm {
+    font-size: 12px; font-weight: 600; color: var(--white);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ep-item.active .ep-title-sm { color: var(--gold); }
+  .ep-tag {
+    font-size: 10px; color: var(--white-dim); margin-top: 1px;
+  }
+
+  /* ── MAIN ── */
+  .main-content {
+    flex: 1; min-width: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* ── EPISODE HERO ── */
+  .ep-hero {
+    background: linear-gradient(180deg, #0d1428 0%, var(--bg-deep) 100%);
+    padding: 48px 48px 36px;
+    border-bottom: 1px solid var(--border-soft);
+    position: relative;
+    overflow: hidden;
+  }
+  .ep-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(30,144,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .ep-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .ep-label::before {
+    content: ''; width: 20px; height: 2px;
+    background: var(--gold); border-radius: 2px;
+  }
+  .ep-heading {
+    font-family: 'Nunito', sans-serif;
+    font-size: 32px; font-weight: 900;
+    color: var(--white); line-height: 1.2;
+    max-width: 600px;
+  }
+  .ep-heading span { color: var(--gold); }
+  .ep-meta {
+    display: flex; align-items: center; gap: 20px;
+    margin-top: 16px; flex-wrap: wrap;
+  }
+  .ep-meta-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--white-dim);
+  }
+  .ep-meta-item strong { color: var(--white); }
+  .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--white-dim); }
+
+  .char-chips {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px;
+  }
+  .char-chip {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 12px 5px 6px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; font-size: 11px; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .char-chip:hover { background: rgba(255,255,255,0.08); }
+  .chip-avatar {
+    width: 20px; height: 20px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 11px;
+  }
+
+  /* ── STORY CONTENT ── */
+  .story-wrap {
+    padding: 40px 48px;
+    max-width: 900px;
+  }
+
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border-soft);
+  }
+
+  .narration {
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 14px 18px;
+    font-size: 14px; line-height: 1.75;
+    color: rgba(240,244,255,0.8);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  /* ── DIALOG BUBBLES ── */
+  .dialog-block {
+    display: flex; gap: 14px; margin-bottom: 20px;
+    align-items: flex-start;
+  }
+  .dialog-block.right {
+    flex-direction: row-reverse;
+  }
+
+  .char-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; flex-shrink: 0;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    border: 2px solid rgba(255,255,255,0.12);
+  }
+  .char-avatar::after {
+    content: '';
+    position: absolute; inset: -3px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+  }
+
+  .av-doraemon { background: radial-gradient(135deg, #1E90FF 40%, #0066CC); }
+  .av-doraemon::after { border-color: #1E90FF; box-shadow: 0 0 10px rgba(30,144,255,0.5); }
+  .av-nobita { background: radial-gradient(135deg, #4a8cff 40%, #2255cc); }
+  .av-nobita::after { border-color: #4a8cff; }
+  .av-shizuka { background: radial-gradient(135deg, #FF69B4 40%, #cc3388); }
+  .av-shizuka::after { border-color: #FF69B4; }
+  .av-gian { background: radial-gradient(135deg, #DC143C 40%, #880012); }
+  .av-gian::after { border-color: #DC143C; }
+  .av-suneo { background: radial-gradient(135deg, #9370DB 40%, #5522aa); }
+  .av-suneo::after { border-color: #9370DB; }
+  .av-dorami { background: radial-gradient(135deg, #FFD700 40%, #cc9900); }
+  .av-dorami::after { border-color: #FFD700; }
+  .av-mama { background: radial-gradient(135deg, #FF8C69 40%, #cc5533); }
+  .av-mama::after { border-color: #FF8C69; }
+  .av-papa { background: radial-gradient(135deg, #708090 40%, #445566); }
+  .av-papa::after { border-color: #708090; }
+  .av-sensei { background: radial-gradient(135deg, #20B2AA 40%, #0a7a75); }
+  .av-sensei::after { border-color: #20B2AA; }
+  .av-narrator { background: radial-gradient(135deg, #2a2a2a 40%, #111); border: 2px solid #555 !important; }
+
+  .dialog-body { flex: 1; max-width: 75%; }
+  .dialog-name {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    text-transform: uppercase; margin-bottom: 5px;
+  }
+  .name-doraemon { color: #4db8ff; }
+  .name-nobita { color: #7aa8ff; }
+  .name-shizuka { color: #ff8ec4; }
+  .name-gian { color: #ff5566; }
+  .name-suneo { color: #bb88ff; }
+  .name-dorami { color: #ffd700; }
+  .name-mama { color: #ffaa88; }
+  .name-papa { color: #99aacc; }
+  .name-sensei { color: #44cccc; }
+  .name-narrator { color: var(--white-dim); }
+
+  .bubble {
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14px; line-height: 1.7;
+    color: var(--white);
+    position: relative;
+    word-break: break-word;
+  }
+  .bubble-doraemon {
+    background: linear-gradient(135deg, rgba(30,144,255,0.2), rgba(0,212,255,0.1));
+    border: 1px solid rgba(30,144,255,0.3);
+    border-top-left-radius: 4px;
+  }
+  .bubble-nobita {
+    background: linear-gradient(135deg, rgba(74,144,226,0.18), rgba(100,160,255,0.1));
+    border: 1px solid rgba(74,144,226,0.25);
+    border-top-left-radius: 4px;
+  }
+  .bubble-shizuka {
+    background: linear-gradient(135deg, rgba(255,105,180,0.18), rgba(255,150,200,0.1));
+    border: 1px solid rgba(255,105,180,0.25);
+    border-top-left-radius: 4px;
+  }
+  .bubble-gian {
+    background: linear-gradient(135deg, rgba(220,20,60,0.2), rgba(180,20,40,0.1));
+    border: 1px solid rgba(220,20,60,0.3);
+    border-top-left-radius: 4px;
+  }
+  .bubble-suneo {
+    background: linear-gradient(135deg, rgba(147,112,219,0.2), rgba(180,130,255,0.1));
+    border: 1px solid rgba(147,112,219,0.3);
+    border-top-left-radius: 4px;
+  }
+  .bubble-dorami {
+    background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,200,0,0.1));
+    border: 1px solid rgba(255,215,0,0.3);
+    border-top-left-radius: 4px;
+  }
+  .bubble-mama {
+    background: linear-gradient(135deg, rgba(255,140,105,0.18), rgba(255,160,120,0.08));
+    border: 1px solid rgba(255,140,105,0.25);
+    border-top-left-radius: 4px;
+  }
+  .bubble-papa {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-top-left-radius: 4px;
+  }
+  .bubble-sensei {
+    background: linear-gradient(135deg, rgba(32,178,170,0.18), rgba(0,200,190,0.08));
+    border: 1px solid rgba(32,178,170,0.25);
+    border-top-left-radius: 4px;
+  }
+  .bubble-narrator {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    font-style: italic; color: rgba(240,244,255,0.7);
+    border-radius: 12px;
+  }
+
+  .bubble em {
+    font-style: italic; opacity: 0.75; font-size: 13px;
+  }
+  .bubble strong { font-weight: 700; color: var(--gold); }
+
+  /* gadget highlight */
+  .gadget-tag {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--gold), #e0a020);
+    color: #000; font-size: 11px; font-weight: 800;
+    padding: 2px 8px; border-radius: 6px; margin: 0 2px;
+    white-space: nowrap;
+  }
+
+  .scene-break {
+    display: flex; align-items: center; gap: 14px;
+    margin: 28px 0;
+    color: var(--white-dim); font-size: 12px; letter-spacing: 1px;
+  }
+  .scene-break::before, .scene-break::after {
+    content: ''; flex: 1; height: 1px; background: var(--border-soft);
+  }
+  .scene-label {
+    white-space: nowrap; padding: 0 4px;
+    font-weight: 600; font-size: 11px;
+  }
+
+  /* ep end */
+  .ep-end {
+    background: linear-gradient(135deg, rgba(245,200,66,0.08), rgba(0,212,255,0.05));
+    border: 1px solid rgba(245,200,66,0.2);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-top: 36px;
+    text-align: center;
+  }
+  .ep-end-icon { font-size: 32px; margin-bottom: 8px; }
+  .ep-end-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: 18px; font-weight: 800; color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .ep-end-sub { font-size: 13px; color: var(--white-dim); }
+
+  /* nav */
+  .ep-nav {
+    display: flex; gap: 12px; padding: 32px 48px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .nav-btn {
+    flex: 1; display: flex; align-items: center; gap: 10px;
+    padding: 14px 20px; border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    cursor: pointer; color: var(--white); font-family: 'Inter', sans-serif;
+    font-size: 13px; font-weight: 600; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--border);
+    color: var(--gold);
+  }
+  .nav-btn.next { justify-content: flex-end; }
+  .nav-arrow { font-size: 18px; }
+  .nav-info { display: flex; flex-direction: column; }
+  .nav-label { font-size: 10px; color: var(--white-dim); letter-spacing: 1px; text-transform: uppercase; }
+  .nav-ep-title { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+
+  /* Overlay */
+  .sidebar-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 49;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .sidebar {
+      position: fixed; left: 0; top: 64px;
+      z-index: 50; transform: translateX(-100%);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-overlay.show { display: block; }
+    .menu-btn { display: block; }
+    .ep-hero { padding: 28px 20px 24px; }
+    .ep-heading { font-size: 22px; }
+    .story-wrap { padding: 24px 20px; }
+    .ep-nav { padding: 20px; }
+    .dialog-body { max-width: 85%; }
+  }
+  @media (max-width: 480px) {
+    .char-avatar { width: 40px; height: 40px; font-size: 20px; }
+    .bubble { font-size: 13px; padding: 10px 13px; }
+    .ep-heading { font-size: 18px; }
+    .ep-nav { flex-direction: column; }
+    .nav-ep-title { max-width: 140px; }
+  }
+
+  /* Scroll to top */
+  .scroll-top {
+    position: fixed; bottom: 24px; right: 24px; z-index: 90;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #e0a020);
+    border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: #000;
+    box-shadow: 0 4px 20px rgba(245,200,66,0.4);
+    transition: all 0.2s; opacity: 0; pointer-events: none;
+  }
+  .scroll-top.visible { opacity: 1; pointer-events: all; }
+  .scroll-top:hover { transform: translateY(-3px); }
+
+  /* loading shimmer for hidden episodes */
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a href="#" class="logo" onclick="showEpisode(1); return false;">
+    <div class="logo-icon">🤖</div>
+    <div>
+      <div class="logo-text">DORAEMON</div>
+      <div class="logo-sub">Petualangan Lengkap</div>
+    </div>
+  </a>
+  <div class="header-right">
+    <div class="ep-badge">📖 Episode 1–45</div>
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="app-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">📚 Daftar Episode</div>
+      <div class="ep-count" id="ep-count-label">45 Episode tersedia</div>
+    </div>
+    <div class="ep-list" id="ep-list"></div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content" id="main-content">
+    <!-- injected by JS -->
+  </main>
+
+</div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// =============================================
+// CHARACTER DEFINITIONS
+// =============================================
+const CHARS = {
+  doraemon: { emoji: '🤖', cls: 'doraemon', label: 'Doraemon', chipColor: '#4db8ff' },
+  nobita:   { emoji: '🧒', cls: 'nobita',   label: 'Nobita',   chipColor: '#7aa8ff' },
+  shizuka:  { emoji: '👧', cls: 'shizuka',  label: 'Shizuka',  chipColor: '#ff8ec4' },
+  gian:     { emoji: '💪', cls: 'gian',     label: 'Gian',     chipColor: '#ff5566' },
+  suneo:    { emoji: '🦊', cls: 'suneo',    label: 'Suneo',    chipColor: '#bb88ff' },
+  dorami:   { emoji: '🌸', cls: 'dorami',   label: 'Dorami',   chipColor: '#ffd700' },
+  mama:     { emoji: '👩', cls: 'mama',     label: 'Mama',     chipColor: '#ffaa88' },
+  papa:     { emoji: '👨', cls: 'papa',     label: 'Papa',     chipColor: '#99aacc' },
+  sensei:   { emoji: '📚', cls: 'sensei',   label: 'Sensei',   chipColor: '#44cccc' },
+  narrator: { emoji: '📖', cls: 'narrator', label: 'Narator',  chipColor: '#888' },
+};
+
+function g(id) { return `<span class="gadget-tag">${id}</span>`; }
+function em(t) { return `<em>${t}</em>`; }
+
+// =============================================
+// ALL EPISODES DATA
+// =============================================
+const EPISODES = [
+{
+  id: 1,
+  title: 'Doraemon Datang!',
+  subtitle: 'Pertemuan Pertama',
+  tags: ['Perkenalan','Mesin Waktu','Keluarga'],
+  chars: ['doraemon','nobita','mama','papa'],
+  synopsis: 'Robot kucing dari masa depan, Doraemon, tiba melalui laci meja belajar Nobita untuk membantunya agar masa depannya menjadi lebih baik.',
+  content: [
+    {type:'narration', text:'Tahun 2112. Di sebuah laboratorium futuristik yang bersinar terang, sebuah keputusan besar akan dibuat oleh keluarga Sewashi — cicit dari Nobita Nobi.'},
+    {type:'dialog', char:'narrator', text:'Di masa jauh ke depan, anak-cucu Nobita terus menerus hidup miskin karena kemalasan dan kecerobohan Nobita. Sewashi pun memutuskan untuk mengirim Doraemon — robot kucing dari abad ke-22 — kembali ke masa lalu untuk membantu Nobita.'},
+    {type:'scene', label:'🏠 Kamar Nobita — Pagi Hari'},
+    {type:'narration', text:'Tiba-tiba, suara dentingan keras terdengar dari dalam laci meja belajar Nobita. Nobita yang sedang bermalas-malasan langsung terperanjat.'},
+    {type:'dialog', char:'nobita', text:'A-apa itu?! Suara apa dari dalam laci?! '+em('(melompat kaget dari kasur)')},
+    {type:'narration', text:'Laci meja belajar itu bergetar hebat, kemudian terbuka sendiri. Dari dalamnya muncul robot berbentuk kucing berwarna biru dengan kantong ajaib di perutnya.'},
+    {type:'dialog', char:'doraemon', text:'Halo, Nobita-kun! Aku Doraemon! Robot kucing dari abad ke-22! Aku dikirim oleh Sewashi, cicit-mu, untuk membantumu agar hidupmu menjadi lebih baik! 😄'},
+    {type:'dialog', char:'nobita', text:'HAAAH?! K-kamu... kucing?! Bisa bicara?! Keluar dari laci meja-ku?! '+em('(melotot ketakutan, mundur ke sudut kamar)')},
+    {type:'dialog', char:'doraemon', text:'Aku bukan kucing biasa. Aku robot. Dan ya — aku datang dari masa depan melalui mesin waktu berbentuk laci ini. '+em('(menunjuk laci dengan bangga)')},
+    {type:'dialog', char:'nobita', text:'M-mesin waktu... dari masa depan... '+em('(garuk-garuk kepala)')+'... Tapi kenapa aku yang perlu dibantu? Memangnya ada masalah apa?'},
+    {type:'dialog', char:'doraemon', text:'Di masa depan, kamu menikah dengan seseorang yang tidak cocok, terus bangkrut, dan seluruh keturunanmu hidup susah. Sewashi menyuruhku mengubah itu semua.'},
+    {type:'dialog', char:'nobita', text:'...Bangkrut?!!! '+em('(wajah pucat pasi)')+'... Tapi aku kan masih kecil... belum mau mikirin itu semua...'},
+    {type:'dialog', char:'doraemon', text:'Makanya aku di sini! Mulai sekarang aku akan tinggal bersamamu dan membantumu. Tapi ingat — kamu juga harus mau berusaha sendiri!'},
+    {type:'scene', label:'🍳 Dapur — Beberapa Saat Kemudian'},
+    {type:'narration', text:'Suara Doraemon yang keras membuat Mama keluar dari dapur, memegang spatula dengan wajah heran.'},
+    {type:'dialog', char:'mama', text:'Nobita! Kamu ngomong sama siapa di kamar?! '+em('(berjalan menuju kamar)')+'... Eh, ini... kucing? Robot kucing?!'},
+    {type:'dialog', char:'doraemon', text:'Selamat pagi, Mama-san! Nama saya Doraemon. Saya akan tinggal di sini mulai hari ini! Saya tidak makan banyak kok, tapi suka dorayaki~ 😊'},
+    {type:'dialog', char:'mama', text:'Nobita... coba jelaskan ke mama... ini apa? '+em('(menunjuk Doraemon dengan spatula)')},
+    {type:'dialog', char:'nobita', text:'Mm... temanku, Ma? '+em('(senyum canggung)')},
+    {type:'dialog', char:'mama', text:'...Teman yang bisa bicara. Dari mana?'},
+    {type:'dialog', char:'doraemon', text:'Dari masa depan, Mama-san! Melalui laci di kamar Nobita-kun! '+em('(membusungkan dada dengan bangga)')},
+    {type:'dialog', char:'mama', text:'...Baiklah. '+em('(lama diam, lalu mengangguk pelan)')+'... Selama bisa membantu Nobita belajar, silakan tinggal. Tapi jangan buat berantakan!'},
+    {type:'dialog', char:'doraemon', text:'Siap, Mama-san! Doraemon tidak akan mengecewakan! 🎉'},
+    {type:'scene', label:'🌆 Malam Hari — Ruang Keluarga'},
+    {type:'dialog', char:'papa', text:'Jadi... robot ini akan tinggal bersama kita? '+em('(menurunkan koran, menatap Doraemon dengan penasaran)')},
+    {type:'dialog', char:'doraemon', text:'Benar, Papa-san! Saya Doraemon, robot serbaguna dari abad ke-22. Punya '+g('Kantong Ajaib')+'di perut saya yang berisi berbagai alat luar biasa!'},
+    {type:'dialog', char:'papa', text:'Hmm... '+em('(mengelus dagu)')+'... Kalau begitu, tolong jaga Nobita baik-baik ya. Dia anak yang baik, hanya perlu sedikit... dorongan.'},
+    {type:'dialog', char:'nobita', text:'Papa...! '+em('(tersipu malu)')},
+    {type:'dialog', char:'doraemon', text:'Tentu! Itu tugas utama saya! Saya janji, Nobita-kun akan menjadi jauh lebih baik! '+em('(mengangkat tangan dengan penuh semangat)')},
+    {type:'narration', text:'Malam itu, Nobita tertidur dengan perasaan aneh bercampur harapan. Seekor robot kucing biru dari masa depan kini menjadi temannya. Dan entah mengapa, untuk pertama kalinya dalam waktu lama, Nobita merasa sedikit... optimis.'},
+  ]
+},
+{
+  id: 2,
+  title: 'Pintu ke Mana Saja!',
+  subtitle: 'Gadget Pertama',
+  tags: ['Gadget','Petualangan','Nobita'],
+  chars: ['doraemon','nobita','shizuka'],
+  synopsis: 'Doraemon mengeluarkan gadget pertamanya: Pintu ke Mana Saja! Nobita langsung menggunakannya untuk hal-hal konyol.',
+  content: [
+    {type:'narration', text:'Pagi yang cerah. Nobita sudah mengeluh sejak sebelum sarapan — kali ini soal betapa jauhnya jarak ke sekolah dan betapa lelahnya kakinya setiap hari.'},
+    {type:'dialog', char:'nobita', text:'Doraemon~ aku capek jalan ke sekolah setiap hari... Panas lagi! '+em('(merebahkan diri di tatami)')+'... Kalau bisa teleportasi kan enak...'},
+    {type:'dialog', char:'doraemon', text:'Teleportasi? '+em('(mengetuk-ngetuk kepala)')+'... Oh! Aku punya yang cocok!'},
+    {type:'narration', text:'Doraemon menyelipkan tangannya ke dalam Kantong Ajaib dan mengeluarkan sebuah pintu berwarna-warni dengan tombol-tombol di sekeliling bingkainya.'},
+    {type:'dialog', char:'doraemon', text:'Ini dia! '+g('Dokodemo Door')+'— artinya Pintu ke Mana Saja! Kamu tinggal memikirkan tempat yang ingin kamu tuju, buka pintunya, dan... sampai! 🚪✨'},
+    {type:'dialog', char:'nobita', text:'WAAAAH! SERIUS?! '+em('(melompat berdiri, mata berbinar-binar)')+'... Jadi aku bisa pergi ke mana saja?!'},
+    {type:'dialog', char:'doraemon', text:'Ke mana saja yang ada di bumi ini. Bahkan ke luar angkasa kalau kamu mau. Tapi jangan sembarangan dipakai ya!'},
+    {type:'dialog', char:'nobita', text:'Oke oke! '+em('(sudah berlari menuju pintu)')+'... Aku mau ke... rumah Shizuka-chan!!! '+em('(wajah memerah)')},
+    {type:'dialog', char:'doraemon', text:'Nobita-kun!! Jangan main serampangan— '+em('(terlambat, Nobita sudah membuka pintu)')},
+    {type:'scene', label:'🛁 Kamar Mandi — Rumah Shizuka'},
+    {type:'narration', text:'Pintu terbuka di kamar mandi Shizuka tepat ketika gadis itu sedang mandi. Teriakan panjang membelah pagi.'},
+    {type:'dialog', char:'shizuka', text:'KYAAAAAAAAAAA!!! NOBITA-KUN!!! APA YANG KAMU LAKUKAN?!! '+em('(menyiram dengan gayung air)')},
+    {type:'dialog', char:'nobita', text:'ADUUUH! MAAF MAAF!! Aku tidak sengaja!! '+em('(langsung menutup pintu, lari kembali ke kamar)')},
+    {type:'scene', label:'🏠 Kamar Nobita — Beberapa Menit Kemudian'},
+    {type:'dialog', char:'doraemon', text:'...Sudah aku bilang jangan sembarangan. '+em('(melipat tangan, menatap Nobita yang basah kuyup)')},
+    {type:'dialog', char:'nobita', text:'Aku tahu, aku tahu~ '+em('(mengelap wajah)')+'... Tapi kan aku tidak sengaja masuk ke kamar mandinya...'},
+    {type:'dialog', char:'doraemon', text:'Makanya sebelum membuka pintu, kamu harus menyebut tempat dengan JELAS. Bukan cuma "rumah Shizuka", tapi spesifik ruangannya!'},
+    {type:'dialog', char:'nobita', text:'Oh begitu... '+em('(garuk kepala)')+'... Hehehe, maaf...'},
+    {type:'dialog', char:'doraemon', text:'Dan jangan pakai untuk mengintip! '+em('(menatap tajam)')},
+    {type:'dialog', char:'nobita', text:'Aku tidak akan! '+em('(mengangkat tangan, senyum gugup)')},
+    {type:'narration', text:'Tentu saja, Nobita tidak sepenuhnya jujur. Tapi hari itu ia belajar satu pelajaran penting: gadget secanggih apapun tetap membutuhkan penggunaan yang bertanggung jawab. Sayangnya, pelajaran itu tidak betah lama di kepala Nobita.'},
+    {type:'dialog', char:'doraemon', text:'Ya sudah. Ayo, kita coba lagi. Sebutkan tujuan dengan benar, dan kita bisa pergi ke sekolah tepat waktu!'},
+    {type:'dialog', char:'nobita', text:'Oke! '+em('(bersemangat)')+'... RUANG KELAS — SEKOLAH DASAR NERIMA! '+em('(membuka pintu dengan gagah)')},
+    {type:'narration', text:'Pintu terbuka langsung ke depan meja Nobita di kelas. Seluruh kelas tercengang. Guru mereka hampir pingsan. Tapi setidaknya... Nobita tidak terlambat hari ini.'},
+  ]
+},
+{
+  id: 3,
+  title: 'Bambu Propeller Ajaib!',
+  subtitle: 'Terbang Bersama',
+  tags: ['Terbang','Gadget','Petualangan','Langit'],
+  chars: ['doraemon','nobita','shizuka','gian','suneo'],
+  synopsis: 'Doraemon mengeluarkan Take-copter (bambu propeller) dan mereka semua terbang mengarungi langit biru kota.',
+  content: [
+    {type:'narration', text:'Hari libur yang panas. Nobita dan teman-teman sedang duduk bosan di lapangan, tidak tahu mau berbuat apa. Gian sedang kesal karena panasnya terik, Suneo pamer jam tangan baru, dan Shizuka membaca buku.'},
+    {type:'dialog', char:'gian', text:'Panas banget! Mau ngapain kita hari ini?! '+em('(duduk dengan muka masam, kipas-kipas dengan tangan)')},
+    {type:'dialog', char:'suneo', text:'Aku sih mau ke mall ber-AC. Tapi sayang kalian tidak diajak~ '+em('(tersenyum sinis sambil memamerkan jam tangan)')},
+    {type:'dialog', char:'nobita', text:'Doraemon! Punya alat buat mendinginkan hari panas nggak? Atau... buat pergi ke tempat yang lebih sejuk? '+em('(setengah berbisik)')},
+    {type:'dialog', char:'doraemon', text:'Hmm... '+em('(berpikir sejenak)')+'... Kalau mau ke tempat yang sejuk dan seru sekaligus, bagaimana kalau kita TERBANG?'},
+    {type:'dialog', char:'semua', text:'TERBANG?!!'},
+    {type:'narration', text:'Doraemon mengeluarkan beberapa benda kecil berbentuk bambu dengan baling-baling di ujungnya. Benda-benda itu bersinar keemasan di bawah sinar matahari.'},
+    {type:'dialog', char:'doraemon', text:'Ini '+g('Take-copter')+'! Tempelkan di kepala, dan kamu bisa terbang! Baling-balingnya akan berputar otomatis mengikuti pikiranmu! ✈️'},
+    {type:'dialog', char:'shizuka', text:'Wah, lucu sekali bentuknya! '+em('(antusias, mengambil satu)')+'... Apa aman, Doraemon-kun?'},
+    {type:'dialog', char:'doraemon', text:'Sangat aman! Asal tidak terbang terlalu tinggi di dekat pesawat dan tidak dilepas di ketinggian. Siap?'},
+    {type:'dialog', char:'nobita', text:'Siap banget! '+em('(menempelkan take-copter di kepala)')},
+    {type:'dialog', char:'gian', text:'...Boleh juga. Kalau gratis, aku mau. '+em('(mengambil dengan antusias yang disembunyikan)')},
+    {type:'dialog', char:'suneo', text:'Hmph... '+em('(pura-pura tidak tertarik tapi sudah meraih satu)')},
+    {type:'scene', label:'☁️ Di Atas Langit Kota Nerima'},
+    {type:'narration', text:'Beberapa detik kemudian, kelima anak itu melayang ke atas. Nobita naik paling cepat karena terlalu bersemangat dan hampir terjungkir balik. Angin sepoi membelai wajah mereka, dan dari ketinggian, kota Nerima terlihat seperti miniatur yang indah.'},
+    {type:'dialog', char:'nobita', text:'WOOOHOOO!! Aku terbang!! Aku BENAR-BENAR TERBANG!! '+em('(merentangkan tangan, tawa kegirangan)')},
+    {type:'dialog', char:'shizuka', text:'Indah sekali...! '+em('(berbisik takjub, memandang cakrawala)')+'... Kita bisa lihat seluruh kota dari sini!'},
+    {type:'dialog', char:'gian', text:'HEY! Ini bagus juga! '+em('(terbang canggung tapi senyum lebar)')+'... HAHAHAHA!!'},
+    {type:'dialog', char:'suneo', text:'Aku akui ini... '+em('(enggan)')+'... menarik. Tapi jangan dikira aku terkesan ya.'},
+    {type:'dialog', char:'doraemon', text:'Ingat semua! Jangan terlalu jauh dan jaga jarak satu sama lain! '+em('(terbang di tengah seperti pemimpin kelompok)')},
+    {type:'narration', text:'Mereka terbang melewati atap-atap rumah, melampaui pohon-pohon taman kota, dan mengelilingi menara air yang menjadi landmark Nerima. Angin terasa segar di ketinggian itu, jauh lebih baik dari AC mall manapun.'},
+    {type:'dialog', char:'nobita', text:'Doraemon... ini adalah hari terbaik dalam hidupku. '+em('(wajah penuh senyum tulus)')},
+    {type:'dialog', char:'doraemon', text:'Lebih baik dari kemarin yang dapat nilai 0? '+em('(melirik dengan senyum nakal)')},
+    {type:'dialog', char:'nobita', text:'D-Doraemon!! Jangan bawa-bawa itu!! '+em('(malu)')},
+    {type:'dialog', char:'shizuka', text:'Hihihi~ '+em('(tertawa kecil, angin memainkan rambutnya)')},
+    {type:'narration', text:'Di bawah langit biru yang luas itu, untuk sesaat, semua masalah terasa kecil. Lima anak — robot kucing dan keempat sahabatnya — terbang bebas mengarungi angin sore Nerima.'},
+  ]
+},
+{
+  id: 4,
+  title: 'Baling-Baling Ingatan',
+  subtitle: 'Hafalan Ujian',
+  tags: ['Sekolah','Ujian','Gadget','Belajar'],
+  chars: ['doraemon','nobita','sensei','mama'],
+  synopsis: 'Nobita kesulitan menghafal pelajaran untuk ujian. Doraemon mengeluarkan alat ajaib penghafal, tapi hasilnya tidak seperti yang diharapkan.',
+  content: [
+    {type:'narration', text:'Satu hari sebelum ujian sejarah. Nobita duduk di meja belajarnya dengan buku terbuka di hadapannya — tapi matanya terus melayang ke langit-langit.'},
+    {type:'dialog', char:'mama', text:'NOBITA! Sudah belajar?!! Besok ujian kan?!! '+em('(berteriak dari dapur)')},
+    {type:'dialog', char:'nobita', text:'Iya iya, Ma~ '+em('(berbisik ke Doraemon)')+'... Doraemon, aku nggak bisa hafal tanggal-tanggal bersejarah ini. Tolong donk!'},
+    {type:'dialog', char:'doraemon', text:'Hmm... '+em('(mengerutkan dahi)')+'... Aku ada '+g('Konektor Ingatan')+'— alat yang bisa memasukkan informasi langsung ke otakmu saat tidur. Tapi kamu harus benar-benar berusaha dulu!'},
+    {type:'dialog', char:'nobita', text:'Nanti berusahanya. Sekarang pakai alatnya dulu dong!'},
+    {type:'dialog', char:'doraemon', text:'...Oke, tapi ini syaratnya: kamu baca buku dulu SATU jam, baru aku bantu. Deal?'},
+    {type:'dialog', char:'nobita', text:'...Satu jam... '+em('(menghitung jari)')+'... Oke deal!'},
+    {type:'scene', label:'🌙 Malam Hari — Saat Tidur'},
+    {type:'narration', text:'Setelah setengah jam membaca (lalu tertidur), Doraemon memasangkan perangkat kecil berbentuk headband di kepala Nobita. Perangkat itu berdengung pelan sambil mengalirkan informasi ke dalam otak tidurnya.'},
+    {type:'dialog', char:'doraemon', text:em('(berbisik)')+'... Semoga berhasil, Nobita...'},
+    {type:'scene', label:'🏫 Hari Ujian — Di Kelas'},
+    {type:'narration', text:'Soal ujian dibagikan. Nobita menatap kertas ujiannya dengan tatapan penuh harap.'},
+    {type:'dialog', char:'sensei', text:'Baik, ujian dimulai! Waktu 45 menit. Tidak boleh mencontek!'},
+    {type:'dialog', char:'nobita', text:em('(dalam hati)')+'... Oke otak, ingat dulu... kapan Perang Dunia II berakhir...'},
+    {type:'narration', text:'Dan ajaib! Nobita benar-benar bisa menjawab! Tanggal-tanggal itu mengalir keluar dari memorinya seperti air. Dia menulis dengan percaya diri untuk pertama kalinya dalam sejarah ujian hidupnya.'},
+    {type:'dialog', char:'nobita', text:em('(dalam hati)')+'... Aku... aku tahu semua ini! Doraemon hebat! DORAEMON HEBAT BANGET!'},
+    {type:'scene', label:'🏠 Sepulang Sekolah'},
+    {type:'dialog', char:'nobita', text:'DORAEMON!! AKU DAPAT 82!!! '+em('(berlari masuk, mengacungkan kertas ujian)')},
+    {type:'dialog', char:'doraemon', text:'WAAAH! Serius?! '+em('(melompat kegirangan)')+'... BAGUS SEKALI Nobita-kun!!'},
+    {type:'dialog', char:'mama', text:'BERAPA?! 82?!! '+em('(keluar dari dapur, hampir terjatuh)')+'... ANAK MAMA DAPAT 82!!!! '+em('(menangis haru)')},
+    {type:'dialog', char:'nobita', text:'Mama... lebay deh... '+em('(tersenyum malu)')},
+    {type:'dialog', char:'doraemon', text:'Tapi ingat Nobita-kun — alat bantu hanya efektif kalau kamu juga berusaha sendiri. Setengah jam belajarmu tadi yang membuat otakmu siap menerima informasi!'},
+    {type:'dialog', char:'nobita', text:'...Jadi kalau aku belajar lebih lama, bisa dapat 100?'},
+    {type:'dialog', char:'doraemon', text:'Bisa! Mau coba?'},
+    {type:'dialog', char:'nobita', text:'...Nanti dulu. Sekarang mau main. '+em('(kabur keluar)')},
+    {type:'dialog', char:'doraemon', text:'...Sebenernya tidak heran sama sekali. '+em('(menghela napas dengan senyum)')},
+  ]
+},
+{
+  id: 5,
+  title: 'Robot Kecil di Taman',
+  subtitle: 'Pertemuan dengan Mini-Dora',
+  tags: ['Robot','Persahabatan','Taman','Lucu'],
+  chars: ['doraemon','nobita','shizuka','gian'],
+  synopsis: 'Doraemon mengeluarkan Mini-Dora, robot kecil yang lucu. Tapi Mini-Dora malah membuat masalah di taman.',
+  content: [
+    {type:'narration', text:'Sabtu pagi di taman kota Nerima. Nobita dan teman-teman berkumpul untuk bermain, tapi bingung mau main apa. Doraemon punya ide untuk menghibur mereka semua.'},
+    {type:'dialog', char:'doraemon', text:'Hei, teman-teman! Aku punya teman baru yang ingin dikenalkan! '+em('(merogoh kantong)')+'... Ini dia...'},
+    {type:'narration', text:'Dari dalam kantong ajaib, Doraemon mengeluarkan sebuah kotak kecil. Ketika dibuka, di dalamnya ada robot mungil persis seperti Doraemon, hanya seukuran telapak tangan.'},
+    {type:'dialog', char:'gian', text:'...Hah? Apa itu? Doraemon versi kerdil?'},
+    {type:'dialog', char:'shizuka', text:'Oh!! Imut sekali!! '+em('(langsung mencondongkan tubuh untuk melihat lebih dekat)')+'... Halo kamu!'},
+    {type:'dialog', char:'doraemon', text:'Ini '+g('Mini-Dora')+'! Dia robot asisten kecilku. Pintar, tapi kadang sedikit... eksentrik.'},
+    {type:'narration', text:'Mini-Dora melompat keluar dari kotak, mendarat di tanah, dan langsung berjalan keliling memperhatikan semuanya dengan cermat.'},
+    {type:'dialog', char:'nobita', text:'Halo Mini-Dora! Namaku Nobi— '},
+    {type:'narration', text:'Mini-Dora tiba-tiba memanjat kaki Nobita dengan cepat, naik ke pundaknya, lalu duduk di sana dengan angkuh seperti raja.'},
+    {type:'dialog', char:'nobita', text:'H-hei!! Apa yang kamu lakukan?! '+em('(bergoyang mencoba melepaskan)')},
+    {type:'dialog', char:'doraemon', text:'Ah... sepertinya dia menyukaimu, Nobita-kun. Itu tandanya dia percaya padamu.'},
+    {type:'dialog', char:'gian', text:'Coba kalau aku! '+em('(mendekat)')},
+    {type:'narration', text:'Mini-Dora menatap Gian dengan serius, lalu mengeluarkan suara "Bzzt!" keras sambil melambaikan tangan kecilnya — tanda menolak.'},
+    {type:'dialog', char:'gian', text:'...Apa?! Dia menolak aku?! ROBOT KECIL INI MENOLAK AKU?!!'},
+    {type:'dialog', char:'doraemon', text:'Mini-Dora punya sensor kepribadian. Dia memilih teman yang... '+em('(melirik Gian)')+'... lembut.'},
+    {type:'dialog', char:'shizuka', text:'Kalau aku? '+em('(melambaikan tangan lembut ke Mini-Dora)')},
+    {type:'narration', text:'Mini-Dora melompat dari pundak Nobita dan berlari ke arah Shizuka, lalu melakukan gerakan membungkuk yang manis.'},
+    {type:'dialog', char:'shizuka', text:'AAAAAH! Dia salam ke aku!! '+em('(girang, meraupnya dengan kedua tangan)')+'... Imut sekali!!'},
+    {type:'dialog', char:'nobita', text:'Wah, diambil alih oleh Shizuka-chan deh... '+em('(cemburu)')},
+    {type:'narration', text:'Selama beberapa jam berikutnya, Mini-Dora menjadi bintang taman itu. Anak-anak dari seluruh taman berkumpul untuk melihat robot mungil itu berlari, melompat, dan mengeluarkan suara-suara lucu. Bahkan Gian pada akhirnya berhasil mendekatinya — setelah mencoba selama satu jam penuh.'},
+    {type:'dialog', char:'doraemon', text:'Lihat? Persahabatan itu bisa datang dari mana saja — bahkan dari robot seukuran telapak tangan. '+em('(tersenyum puas memandang teman-temannya bermain bersama Mini-Dora)')},
+  ]
+},
+{
+  id: 6,
+  title: 'Mesin Pengganda Makanan',
+  subtitle: 'Hari yang Lapar',
+  tags: ['Makanan','Gadget','Dorayaki','Keluarga'],
+  chars: ['doraemon','nobita','mama','gian'],
+  synopsis: 'Doraemon mengeluarkan mesin yang bisa menggandakan makanan. Tapi ketika Gian mengetahuinya, semua makanan lenyap.',
+  content: [
+    {type:'narration', text:'Hari Sabtu. Doraemon sedang asyik menikmati dorayaki sore ketika Nobita masuk ke kamar dengan wajah murung dan perut keroncongan.'},
+    {type:'dialog', char:'nobita', text:'Doraemon... aku lapar tapi snack-ku habis dan mama bilang makan malamnya masih dua jam lagi...'},
+    {type:'dialog', char:'doraemon', text:'Hmm... '+em('(mengunyah dorayaki dengan lambat, berpikir)')+'... Aku punya ide!'},
+    {type:'narration', text:'Doraemon mengeluarkan alat berbentuk mesin fotokopi mungil.'},
+    {type:'dialog', char:'doraemon', text:'Ini '+g('Mesin Kopi Makanan')+'! Taruh makanan di dalam, tekan tombol, dan dia akan menggandakannya menjadi dua! Tapi hanya bisa dipakai lima kali sehari.'},
+    {type:'dialog', char:'nobita', text:'WAAAH!! '+em('(mata berbinar)')+'... Coba taruh dorayaki-mu!'},
+    {type:'dialog', char:'doraemon', text:'Eh?! Dorayakiku?!'},
+    {type:'dialog', char:'nobita', text:'Satu jadi dua kan? Kamu tetap dapat satu, aku dapat satu!'},
+    {type:'dialog', char:'doraemon', text:'...Oke, masuk akal. '+em('(meletakkan dorayaki ke dalam mesin)')+'... Tapi yang keluarnya adalah kopiannya ya, bukan aslinya— '+em('(mesin berbunyi DING!)')+'... Nah, selesai!'},
+    {type:'narration', text:'Dari dalam mesin keluar sebuah dorayaki yang persis sama — bahkan aromanya pun identik.'},
+    {type:'dialog', char:'nobita', text:'YUMMY! '+em('(langsung mengambil dan menggigit)')+'... Enak! Persis sama! Aku mau bikin stok!'},
+    {type:'scene', label:'🚪 Beberapa Saat Kemudian — Gian Tiba'},
+    {type:'dialog', char:'gian', text:'Hei Nobita! Aku mau main— '+em('(mencium aroma makanan, hidung bergerak-gerak)')+'... Bau apa ini? Enak banget!'},
+    {type:'dialog', char:'nobita', text:'Eh, Gian? Ini aku lagi bikin— Jangan masuk!!'},
+    {type:'narration', text:'Terlambat. Gian sudah ada di dalam kamar, matanya langsung terpaku pada tumpukan makanan hasil penggandaan: kue, permen, gorengan, dan berbagai camilan.'},
+    {type:'dialog', char:'gian', text:'Oooh... '+em('(mata berbinar lebar)')+'... AKU MAU SEMUA INI!'},
+    {type:'dialog', char:'nobita', text:'Jangan! Itu persediaan— GIA— '},
+    {type:'dialog', char:'gian', text:em('(sudah duduk dan mulai makan semuanya)')+'... ENAK BANGET! HEI DORAEMON BIKIN LAGI!'},
+    {type:'dialog', char:'doraemon', text:'Hanya bisa lima kali sehari dan batasnya sudah habis...'},
+    {type:'dialog', char:'gian', text:'...Apa? '+em('(berhenti mengunyah, menatap Doraemon dengan tatapan tidak menyenangkan)')},
+    {type:'dialog', char:'doraemon', text:'...Besok aku bisa bikin lagi. '+em('(mundur satu langkah)')},
+    {type:'dialog', char:'gian', text:'Baik! Besok aku datang lagi! '+em('(pergi dengan puas)')},
+    {type:'dialog', char:'nobita', text:'...Kamu tahu nggak, Doraemon, kalau sekali Gian tahu soal gadget ini, kita nggak bakal bisa tenang.'},
+    {type:'dialog', char:'doraemon', text:'Iya... aku tahu... '+em('(menghela napas panjang)')+'... Mungkin lain kali kita sembunyikan lebih baik.'},
+    {type:'dialog', char:'nobita', text:'Atau tidak pakai alat itu di depan Gian sama sekali.'},
+    {type:'dialog', char:'doraemon', text:'...Itu lebih bijak.'},
+  ]
+},
+{
+  id: 7,
+  title: 'Kacamata Penerjemah Hewan',
+  subtitle: 'Berbicara dengan Anjing',
+  tags: ['Hewan','Kacamata','Lucu','Persahabatan'],
+  chars: ['doraemon','nobita','shizuka'],
+  synopsis: 'Doraemon mengeluarkan kacamata yang bisa menerjemahkan suara hewan. Nobita akhirnya bisa mengerti apa yang dikatakan anjing-anjing di taman.',
+  content: [
+    {type:'narration', text:'Di taman, Nobita memperhatikan seekor anjing putih berbulu lebat yang terus menggonggong ke arahnya. Nobita menggaruk kepala, tidak mengerti maksudnya.'},
+    {type:'dialog', char:'nobita', text:'Doraemon, coba deh... kira-kira anjing itu ngomong apa? Gonggongannya kayak ada maksudnya gitu...'},
+    {type:'dialog', char:'doraemon', text:'Oh? '+em('(melirik)')+'... Kamu penasaran? Aku punya '+g('Kacamata Penerjemah Hewan')+'! Pakai ini, semua suara hewan akan terdengar sebagai kata-kata yang kamu mengerti!'},
+    {type:'dialog', char:'nobita', text:'SERIUS?! Berikan!!'},
+    {type:'narration', text:'Nobita memasang kacamata bulat itu dan memandang ke arah anjing putih tersebut. Tiba-tiba...'},
+    {type:'dialog', char:'nobita', text:'W-WAAAH! Aku bisa mengerti dia!! Dia bilang— "Hei kamu! Iya kamu yang pakai kacamata aneh! Jangan injak tanaman bunga favorit bu Yamamoto!"'},
+    {type:'dialog', char:'doraemon', text:'Oh! Kamu memang hampir menginjaknya tadi, Nobita-kun.'},
+    {type:'dialog', char:'nobita', text:'Aku tidak sadar ada bunga di sini... '+em('(menepi hati-hati)')+'... Eh! Dia ngomong lagi!'},
+    {type:'narration', text:'Anjing itu menggonggong lagi, dan dengan kacamata ajaib itu Nobita mendengar:'},
+    {type:'dialog', char:'nobita', text:'"Bagus! Sekarang juga bantu aku ambil bola di balik semak itu — sudah dua hari tersangkut di sana!"'},
+    {type:'dialog', char:'nobita', text:'Oh! '+em('(berlari ke semak, mengambil bola karet)')+'... Ini bolamu?'},
+    {type:'narration', text:'Anjing itu menggonggong kegirangan dan berputar-putar, lalu menjilat tangan Nobita.'},
+    {type:'dialog', char:'nobita', text:'Haha! Dia bilang terima kasih! '+em('(tertawa)')+'... Senang sekali!'},
+    {type:'dialog', char:'shizuka', text:'Wah, Nobita-kun bisa bicara dengan anjing! Coba aku pakai sebentar?'},
+    {type:'narration', text:'Shizuka memakai kacamata itu, dan seekor kucing yang lewat tiba-tiba menarik perhatiannya.'},
+    {type:'dialog', char:'shizuka', text:'Kucing itu bilang... "Kalian semua terlalu berisik. Saya sedang tidur siang." '+em('(tertawa geli)')+'... Lucu sekali!'},
+    {type:'dialog', char:'doraemon', text:'Haha! Kucing memang selalu seperti itu. '+em('(tertawa sambil menepuk-nepuk kacamata miliknya sendiri)')+'... Aku sudah hafal.'},
+    {type:'dialog', char:'nobita', text:'Doraemon... selama ini kamu mengerti apa yang hewan-hewan katakan?'},
+    {type:'dialog', char:'doraemon', text:'Tentu. Robot kucing, ingat? '+em('(berkedip)')},
+    {type:'dialog', char:'nobita', text:'Kamu nggak pernah cerita ke aku!'},
+    {type:'dialog', char:'doraemon', text:'Kamu tidak pernah tanya. '+em('(senyum tenang)')},
+  ]
+},
+{
+  id: 8,
+  title: 'Kapsul Waktu untuk Masa Depan',
+  subtitle: 'Pesan dari Hati',
+  tags: ['Waktu','Emosional','Persahabatan','Masa Depan'],
+  chars: ['doraemon','nobita','shizuka','gian','suneo'],
+  synopsis: 'Nobita dan teman-teman membuat kapsul waktu berisi pesan untuk diri mereka di masa depan. Momen yang mengharukan dan bermakna.',
+  content: [
+    {type:'narration', text:'Sore yang tenang di taman belakang sekolah. Doraemon membawa sebuah kotak logam kecil yang terlihat kuat dan kedap udara.'},
+    {type:'dialog', char:'doraemon', text:'Teman-teman, hari ini aku ingin kita melakukan sesuatu yang istimewa. Kita akan membuat '+g('Kapsul Waktu')+'! Masing-masing tulis pesan untuk dirimu sendiri 20 tahun dari sekarang, dan kita kubur di sini.'},
+    {type:'dialog', char:'suneo', text:'20 tahun?! Kita bakal sudah tua waktu itu...'},
+    {type:'dialog', char:'gian', text:'Hmph. Aku nggak suka nulis. Bikin aku tulis apa?'},
+    {type:'dialog', char:'doraemon', text:'Apa saja yang ingin kamu sampaikan kepada dirimu di masa depan. Mimpimu, harapanmu, atau... hal yang paling kamu syukuri sekarang.'},
+    {type:'scene', label:'✏️ Semua Menulis Pesan Mereka'},
+    {type:'narration', text:'Sejenak hening. Masing-masing mulai menulis dengan ekspresi serius yang jarang terlihat di wajah mereka.'},
+    {type:'dialog', char:'shizuka', text:em('(menulis pelan dan rapi)')+'... Untuk Shizuka yang sudah dewasa: semoga kamu masih mencintai musik piano dan tidak lupa siapa orang-orang yang menyayangimu. Jaga kesehatanmu.'},
+    {type:'dialog', char:'gian', text:em('(menulis dengan susah payah, lidah menjulur)')+'... Untuk Gian masa depan... jadilah penyanyi yang disukai orang... bukan yang bikin orang kabur... '+em('(berhenti, melirik ke kiri dan kanan)')+'... Jangan ada yang lihat ini ya!'},
+    {type:'dialog', char:'suneo', text:em('(menulis dengan cepat)')+'... Semoga kamu sudah punya koleksi mobil mewah dan— '+em('(berpikir sejenak, lalu mencoret)')+'... dan punya teman-teman yang sungguh-sungguh, bukan yang cuma ikut karena kamu kaya.'},
+    {type:'dialog', char:'nobita', text:em('(menulis pelan, sedikit bergetar)')+'... Nobita masa depan... apakah kamu sudah berhenti menjadi orang yang pemalas? Apakah kamu sudah membalas semua kebaikan Doraemon? Dan... apakah kamu sudah bilang pada Shizuka-chan bahwa kamu— '+em('(memerah, berhenti menulis)')+'... nggak ah, ini terlalu memalukan.'},
+    {type:'dialog', char:'doraemon', text:em('(menulis yang terakhir)')+'... Untuk Nobita-kun di masa depan: semoga kamu menjadi orang yang kamu impikan. Aku percaya padamu. Dari, Doraemon. 💙'},
+    {type:'scene', label:'🌅 Saat Menguburkan Kapsul'},
+    {type:'narration', text:'Satu per satu, mereka memasukkan kertas-kertas itu ke dalam kotak. Doraemon mengunci kotak itu dengan rapat, lalu mereka semua bergantian menggali lubang kecil di pojok taman.'},
+    {type:'dialog', char:'nobita', text:'Doraemon... kira-kira kita akan ingat hari ini nggak, 20 tahun ke depan?'},
+    {type:'dialog', char:'doraemon', text:'Hari-hari seperti inilah yang paling lama tersimpan di memori. Percayalah.'},
+    {type:'dialog', char:'shizuka', text:em('(senyum kecil, memandang kotak yang dikubur)')+'... Sampai ketemu 20 tahun lagi, diri kita sendiri...'},
+    {type:'dialog', char:'gian', text:'...Aneh rasanya. '+em('(suara lebih pelan dari biasanya)')+'... Tapi... bagus juga.'},
+    {type:'dialog', char:'suneo', text:'Aku setuju. '+em('(untuk pertama kalinya, tidak ada nada sombong dalam suaranya)')},
+    {type:'narration', text:'Lima anak itu berdiri di tepi lubang kecil itu, menatap tanah yang baru saja menyimpan sebagian kecil dari hati mereka masing-masing. Angin sore berhembus lembut, seolah alam pun menjaga janji yang baru saja dibuat.'},
+  ]
+},
+{
+  id: 9,
+  title: 'Hujan Buatan dan Awan Mainan',
+  subtitle: 'Cuaca di Dalam Rumah',
+  tags: ['Gadget','Cuaca','Lucu','Keluarga'],
+  chars: ['doraemon','nobita','mama'],
+  synopsis: 'Doraemon mencoba membuat awan kecil di dalam rumah untuk hiburan Nobita, tapi hujannya malah membanjiri ruang tamu.',
+  content: [
+    {type:'narration', text:'Hari yang sangat panas. Nobita berbaring di lantai ruang tamu dengan kipas angin diarahkan langsung ke wajahnya, masih mengeluh kepanasan.'},
+    {type:'dialog', char:'nobita', text:'Panaaaaas~ Mau awan yang adem~ Mau hujan kecil-kecil~'},
+    {type:'dialog', char:'doraemon', text:'Hmm... '+em('(terpikir sesuatu)')+'... Aku punya '+g('Awan Mini Portabel')+'! Bisa membuat awan dan hujan kecil di dalam ruangan!'},
+    {type:'dialog', char:'nobita', text:'Itu bagus banget! Coba!'},
+    {type:'narration', text:'Doraemon mengeluarkan sebuah alat berbentuk dispenser kecil dan menyemprotkan sesuatu ke udara. Dalam hitungan detik, terbentuk awan kecil putih mengembang di sudut ruang tamu.'},
+    {type:'dialog', char:'nobita', text:'WAAAAH! Awan beneran!! Di dalam rumah!! '+em('(melompat kegirangan)')},
+    {type:'dialog', char:'doraemon', text:'Dan kalau tombol ini ditekan... '+em('(menekan tombol kecil)')+'... akan turun gerimis kecil yang sejuk!'},
+    {type:'narration', text:'Awan kecil itu mengeluarkan titik-titik air halus yang terasa segar. Nobita berlari ke bawahnya, tertawa geli.'},
+    {type:'dialog', char:'nobita', text:'HAHAHAHA! Enak!! Sejuk banget!! Tekan lagi, Doraemon!!'},
+    {type:'dialog', char:'doraemon', text:'Eh, jangan terlalu sering— alat ini masih kusetel ulang, tombolnya agak— NOBITA JANGAN!!'},
+    {type:'narration', text:'Terlambat. Nobita sudah menekan tombol berkali-kali. Awan kecil itu menggelembung besar, berubah abu-abu pekat, dan tiba-tiba...'},
+    {type:'narration', text:'BLARRR! Hujan deras turun deras dari dalam rumah. Air membasahi karpet, sofa, meja TV, dan tumpukan majalah Papa.'},
+    {type:'dialog', char:'nobita', text:'WAAAAAH!! HENTIKAN!! HENTIKAN!!'},
+    {type:'dialog', char:'doraemon', text:em('(panik, menekan berbagai tombol)')+'... TUNGGU SEBENTAR!! DIMANA TOMBOL STOP-NYA!!'},
+    {type:'dialog', char:'mama', text:em('(berlari masuk dari dapur)')+'... AAAAAH!! APA INI?!! AIR DARI MANA?!! NOBITA!! DORAEMON!!'},
+    {type:'narration', text:'Lima menit kemudian, Doraemon berhasil menghentikan alat itu. Ruang tamu terendam air setinggi pergelangan kaki. Mama berdiri di pintu dapur dengan wajah yang tidak bisa dijelaskan dengan kata-kata.'},
+    {type:'dialog', char:'mama', text:'...Kalian berdua. '+em('(suara sangat pelan, sangat tenang — yang paling menakutkan)')+'... Bersihkan ini. Sekarang. SEMUA.'},
+    {type:'dialog', char:'nobita', text:'Y-ya, Ma...'},
+    {type:'dialog', char:'doraemon', text:'Maaf sekali, Mama-san...'},
+    {type:'narration', text:'Dua jam kemudian, ruang tamu sudah bersih kembali. Dan Doraemon memutuskan untuk tidak mengeluarkan Awan Mini Portabel itu lagi... setidaknya tidak di dalam rumah.'},
+  ]
+},
+{
+  id: 10,
+  title: 'Sayap Malaikat Nobita',
+  subtitle: 'Menjadi Pahlawan Sehari',
+  tags: ['Pahlawan','Terbang','Harga Diri','Lucu'],
+  chars: ['doraemon','nobita','shizuka','gian','suneo'],
+  synopsis: 'Nobita mendapatkan sayap ajaib dan berpura-pura menjadi pahlawan. Tapi ketika ada bahaya nyata, justru Doraemon yang menyelamatkan semuanya.',
+  content: [
+    {type:'narration', text:'Nobita sedang membaca komik superhero dengan bersemangat ketika ide yang sangat terasa brilian (untuk Nobita) muncul di kepalanya.'},
+    {type:'dialog', char:'nobita', text:'Doraemon! Aku ingin jadi pahlawan sehari! Punya alat buat itu nggak?!'},
+    {type:'dialog', char:'doraemon', text:'Jadi pahlawan...? Hmm. '+em('(berpikir)')+'... Aku punya '+g('Sayap Malaikat Ajaib')+'! Akan membuat kamu bisa terbang dan kelihatan keren. Tapi hanya tahan selama 3 jam.'},
+    {type:'dialog', char:'nobita', text:'3 jam cukup!! BERIKAN!!'},
+    {type:'narration', text:'Tak lama kemudian, Nobita muncul di taman dengan sayap putih berkilau di punggungnya dan topi pahlawan yang dibuat dari kertas karton.'},
+    {type:'dialog', char:'nobita', text:'HADIRIN SEKALIAN! Aku adalah... NOBITA-MAN! Pahlawan Nerima! Siapapun yang butuh bantuan, aku siap menolong!!'},
+    {type:'dialog', char:'suneo', text:'...Itu topi karton.'},
+    {type:'dialog', char:'gian', text:'...Dan sayap itu pasti punya Doraemon.'},
+    {type:'dialog', char:'shizuka', text:em('(tertawa kecil tertahan)')+'... Nobita-kun...'},
+    {type:'dialog', char:'nobita', text:'Keraguan kalian akan buyar saat melihat aksi Nobita-Man!!'},
+    {type:'narration', text:'Nobita terbang ke atas dengan gagah — dan langsung hampir menabrak pohon. Dia berhasil menghindarinya, tapi topi kartonnnya terbang diterbangkan angin.'},
+    {type:'dialog', char:'gian', text:'HAHAHAHAHA!!'},
+    {type:'dialog', char:'suneo', text:'Wah pahlawan kehilangan topi~'},
+    {type:'scene', label:'⚡ 30 Menit Kemudian — Situasi Darurat!'},
+    {type:'narration', text:'Seekor kucing besar tiba-tiba mengejar anak kecil yang tak dikenal dan melewati taman. Anak itu menangis ketakutan.'},
+    {type:'dialog', char:'anak kecil', text:'TOLOOOONG!! KUCINGNYA KESEEERRR!!'},
+    {type:'dialog', char:'nobita', text:'SITUASI GAWAT!! NOBITA-MAN SIAP BERAKSI— '+em('(terbang mengejar, tapi berputar salah arah)')+'... WAAH KENAPA KE KIRI—'},
+    {type:'narration', text:'Doraemon, yang dari tadi diam-diam mengikuti, dengan sigap melompat ke depan kucing besar itu dan mengeluarkan '+g('Gelang Penenang Hewan')+'dari kantongnya. Kucing itu langsung duduk dan menggeong pelan.'},
+    {type:'dialog', char:'doraemon', text:'Sudah aman, adik kecil. Kucingnya hanya lapar dan takut. Tidak akan menyakiti.'},
+    {type:'narration', text:'Anak kecil itu berhenti menangis dan malah mulai mengelus kucing yang kini jinak itu.'},
+    {type:'dialog', char:'nobita', text:em('(mendarat canggung di belakang Doraemon)')+'... A-aku juga bantu...! Nobita-Man ikut bantu!'},
+    {type:'dialog', char:'shizuka', text:'Memang kamu yang jadi pahlawan hari ini, Doraemon-kun.'},
+    {type:'dialog', char:'doraemon', text:'Bukan~ Yang jadi pahlawan adalah yang berani mau membantu. Nobita-kun mau kan, walau sedikit berantakan?'},
+    {type:'dialog', char:'nobita', text:'...Aku mau. Memang agak... '+em('(batuk)')+'... tidak terarah.'},
+    {type:'dialog', char:'doraemon', text:em('(berbisik ke Nobita)')+'... Kamu sudah lebih berani dari sebelumnya. Itu yang penting. 💙'},
+    {type:'dialog', char:'nobita', text:em('(tersipu, berbisik balik)')+'... Makasih, Doraemon...'},
+  ]
+},
+{
+  id: 11,
+  title: 'Peta Harta Karun!',
+  subtitle: 'Petualangan di Kebun Belakang',
+  tags: ['Harta Karun','Petualangan','Tim','Lucu'],
+  chars: ['doraemon','nobita','shizuka','gian','suneo'],
+  synopsis: 'Doraemon membuat peta harta karun palsu untuk menghibur teman-teman. Tapi ternyata harta karun sungguhan ditemukan secara tak sengaja.',
+  content: [
+    {type:'narration', text:'Musim panas. Lima sekawan berkumpul di rumah pohon tua milik Gian — tempat rahasia mereka sejak kecil.'},
+    {type:'dialog', char:'gian', text:'Bosan ah! Mau ngapain kita? Kemarin terbang, kemarin-kemarin ke taman... apalagi?'},
+    {type:'dialog', char:'doraemon', text:'Bagaimana kalau... berburu harta karun? '+em('(mengeluarkan kertas tua kusam dari kantong)')+'... Aku kebetulan punya peta ini!'},
+    {type:'dialog', char:'suneo', text:'Peta harta karun?! '+em('(skeptis)') +'... Kelihatannya baru dibuat...'},
+    {type:'dialog', char:'doraemon', text:'Sudah aku buat sejak minggu lalu sebetulnya~ '+em('(senyum)') },
+    {type:'dialog', char:'nobita', text:'Mana lihat! '+em('(merebut)')+'... "Harta karun ada di bawah pohon beringin tua dekat sungai"!! Kita ke sana!'},
+    {type:'dialog', char:'shizuka', text:'Seru! Ayo kita pergi!'},
+    {type:'scene', label:'🌳 Pohon Beringin Tua — Tepi Sungai'},
+    {type:'narration', text:'Dengan sekop kecil dan antusias membara, mereka bergiliran menggali di bawah pohon beringin besar sesuai petunjuk peta.'},
+    {type:'dialog', char:'gian', text:'AKU YANG GALI! '+em('(langsung mengambil sekop)')},
+    {type:'dialog', char:'suneo', text:'Kalau nanti ketemu harta, dibagi rata ya!'},
+    {type:'dialog', char:'nobita', text:'Tentu— TUNGGU! Ada sesuatu!!'},
+    {type:'narration', text:'Sekop Gian mengenai sesuatu yang keras. Mereka semua menghentikan napas sejenak. Dengan hati-hati, mereka mengeluarkan sebuah kotak kayu tua yang sudah agak lapuk dari dalam tanah.'},
+    {type:'dialog', char:'shizuka', text:'...Itu... kotak beneran?'},
+    {type:'dialog', char:'doraemon', text:'Eh?! '+em('(terkejut sungguhan)')+'... Ini bukan yang aku taruh! Aku taruh di pohon sebelah!!'},
+    {type:'dialog', char:'nobita', text:'BERARTI INI HARTA KARUN ASLI?!!!'},
+    {type:'narration', text:'Di dalam kotak tua itu terdapat: beberapa kelereng antik, sebuah jam tangan tua yang masih berjalan, beberapa koin lawas, dan selembar surat kecil dalam tulisan tangan anak-anak.'},
+    {type:'dialog', char:'shizuka', text:em('(membaca surat pelan-pelan)')+'... "Kepada siapapun yang menemukan ini: kami adalah Kelompok Petualang Nerima, 1975. Tolong jaga persahabatan kalian seperti kami menjaga harta ini. —Kenji, Taro, Hanako, Ryu"'},
+    {type:'narration', text:'Sunyi sesaat. Empat nama dari 50 tahun lalu itu terasa dekat sekali tiba-tiba.'},
+    {type:'dialog', char:'gian', text:'...Mereka juga main di sini?'},
+    {type:'dialog', char:'suneo', text:'Lima puluh tahun lalu... Sekarang mereka pasti sudah tua.'},
+    {type:'dialog', char:'doraemon', text:'Tapi persahabatan mereka... masih ada di sini. '+em('(menunjuk kotak)')+'... Dan sekarang kalian penerusnya.'},
+    {type:'dialog', char:'nobita', text:'Kita harus buat "harta karun" kita sendiri juga! '+em('(bersemangat)')+'... Tulis pesan buat anak-anak 50 tahun lagi!'},
+    {type:'dialog', char:'semua', text:'SETUJU!!'},
+    {type:'narration', text:'Sore itu, mereka memasukkan gambar bersama dan pesan singkat ke dalam kotak yang sudah dibungkus plastik rapat. Kotak itu mereka kubur kembali di sisi berbeda pohon yang sama. Generasi berikutnya tinggal menunggu.'},
+  ]
+},
+{
+  id: 12,
+  title: 'Buku Kembaran Ajaib',
+  subtitle: 'Masuk ke Dunia Cerita',
+  tags: ['Buku','Petualangan','Dunia Fantasi','Literasi'],
+  chars: ['doraemon','nobita','shizuka'],
+  synopsis: 'Doraemon mengeluarkan gadget yang memungkinkan mereka masuk ke dalam buku cerita. Nobita dan Shizuka bertualang di dalam dongeng.',
+  content: [
+    {type:'narration', text:'Shizuka sedang membaca buku dongeng klasik ketika Doraemon dan Nobita datang berkunjung.'},
+    {type:'dialog', char:'shizuka', text:'Ah, kalian! Aku sedang baca dongeng Cinderella. Indah sekali ceritanya...'},
+    {type:'dialog', char:'nobita', text:'Cinderella? Itu kan cewek yang sepatunya hilang?'},
+    {type:'dialog', char:'doraemon', text:'Mau merasakan langsung berada di dalam ceritanya? '+em('(mengeluarkan alat berbentuk kacamata khusus dan dua buah stempel kecil)')+'... Ini '+g('Stempel Masuk Buku')+'! Tempelkan ke halaman buku, dan kamu bisa masuk ke dalam dunia ceritanya!'},
+    {type:'dialog', char:'shizuka', text:'M-masuk ke dalam buku?!! Beneran bisa?!'},
+    {type:'dialog', char:'doraemon', text:'Beneran! Tapi ingatkan — kita hanya penonton, tidak boleh mengubah alur cerita. Itu bisa berbahaya!'},
+    {type:'dialog', char:'nobita', text:'Ngerti ngerti! Ayo!!'},
+    {type:'scene', label:'📖 Di Dalam Dunia Cinderella'},
+    {type:'narration', text:'Tiga-tiga mereka menempelkan stempel ke buku dan langsung terlempar masuk ke dalam dunia yang seolah dilukis tangan — rumah besar dengan perapian, tangga batu, dan asap harum dari dapur.'},
+    {type:'dialog', char:'nobita', text:'WOAH! Kita di dalam buku!! Lihat, Shizuka-chan! Ini persis seperti ilustrasinya!'},
+    {type:'dialog', char:'shizuka', text:'Indah sekali... '+em('(berputar pelan melihat pemandangan)')+'... Seperti mimpi!'},
+    {type:'narration', text:'Dari kejauhan terdengar suara menangis. Di sudut dapur, seorang gadis dengan baju compang-camping — Cinderella — sedang menangis sambil menyapu lantai.'},
+    {type:'dialog', char:'nobita', text:'Kasihan... aku mau tolong dia!'},
+    {type:'dialog', char:'doraemon', text:'TIDAK BOLEH! Ingat! Jangan mengubah cerita!'},
+    {type:'dialog', char:'nobita', text:'Tapi kan— '},
+    {type:'dialog', char:'doraemon', text:'Kalau kamu tolong, peri tidak datang, Cinderella tidak ke pesta, tidak ketemu pangeran, tidak ada sepatu kaca — seluruh cerita hancur!'},
+    {type:'dialog', char:'nobita', text:'...Oh. Benar juga.'},
+    {type:'dialog', char:'shizuka', text:'Kadang membiarkan seseorang melalui perjuangannya sendiri adalah bentuk kasih sayang yang sesungguhnya...'},
+    {type:'dialog', char:'doraemon', text:em('(mengangguk pelan)')+'... Kata-kata yang bijak, Shizuka-chan.'},
+    {type:'scene', label:'✨ Saat Peri Godmother Muncul'},
+    {type:'narration', text:'Tiba-tiba cahaya biru berkelip dan seorang wanita tua dengan tongkat ajaib muncul di dapur.'},
+    {type:'dialog', char:'nobita', text:'WAAAH!! Peri Godmother beneran!! '+em('(berbisik histeris ke Doraemon)')},
+    {type:'narration', text:'Peri itu menoleh ke arah mereka bertiga — dan berkedip! Seperti tahu mereka bukan bagian dari cerita ini.'},
+    {type:'dialog', char:'doraemon', text:'...Apa dia melihat kita?'},
+    {type:'dialog', char:'shizuka', text:em('(jantung berdegup kencang)')+'... Kelihatannya... iya?'},
+    {type:'narration', text:'Peri Godmother hanya tersenyum lembut ke arah mereka, lalu kembali fokus pada Cinderella. Seolah berkata: "Kalian boleh menonton, tapi ini ceritanya, bukan cerita kalian."'},
+    {type:'dialog', char:'doraemon', text:'Ayo kita keluar sebelum ceritanya selesai.'},
+    {type:'narration', text:'Mereka keluar dari dalam buku dan kembali ke kamar Shizuka. Buku itu tergeletak tenang di meja, seperti tidak terjadi apa-apa.'},
+    {type:'dialog', char:'shizuka', text:'Doraemon... terima kasih. Sekarang kalau aku baca buku, rasanya jauh lebih hidup dari sebelumnya.'},
+    {type:'dialog', char:'doraemon', text:'Sebenarnya buku sudah selalu hidup dari dulu, Shizuka-chan. Kita hanya perlu membacanya dengan hati. 📚'},
+  ]
+},
+{
+  id: 13,
+  title: 'Ujian yang Mustahil',
+  subtitle: 'Nilai 100 atau Tidak Sama Sekali?',
+  tags: ['Sekolah','Ujian','Kecurangan','Pelajaran'],
+  chars: ['doraemon','nobita','sensei','gian','suneo'],
+  synopsis: 'Nobita berencana curang di ujian dengan gadget Doraemon, tapi Doraemon menolak. Nobita akhirnya belajar nilai kejujuran.',
+  content: [
+    {type:'narration', text:'Hari sebelum ujian matematika terbesar tahun ini. Nobita duduk menatap buku dengan wajah kosong total.'},
+    {type:'dialog', char:'nobita', text:'Doraemon... ujian matematika besok. Aku tidak mengerti SAMA SEKALI. Tolong aku.'},
+    {type:'dialog', char:'doraemon', text:'Belajar dulu, aku bantu jelasin.'},
+    {type:'dialog', char:'nobita', text:'Tidak sempat! Aku butuh alat yang bisa... melihat jawaban orang lain, atau kasih tahu jawaban dari soal~'},
+    {type:'dialog', char:'doraemon', text:'...'},
+    {type:'dialog', char:'nobita', text:'Doraemon?'},
+    {type:'dialog', char:'doraemon', text:'Tidak.'},
+    {type:'dialog', char:'nobita', text:'Eh?'},
+    {type:'dialog', char:'doraemon', text:'Aku tidak akan membantumu curang, Nobita-kun. Alat-alatku bukan untuk itu. '+em('(nada tegas tapi tidak marah)')},
+    {type:'dialog', char:'nobita', text:'Tapi aku pasti dapat nilai jelek kalau tidak— '},
+    {type:'dialog', char:'doraemon', text:'Nilai jelek dengan kejujuran jauh lebih baik dari nilai bagus dengan curang. Dan kamu TAHU itu, bukan?'},
+    {type:'narration', text:'Nobita diam. Matanya menunduk ke buku matematika yang terbuka.'},
+    {type:'dialog', char:'nobita', text:'...Iya. Aku tahu.'},
+    {type:'dialog', char:'doraemon', text:'Kalau begitu, kita belajar sekarang. Masih ada waktu 8 jam sebelum tidur. Aku ajari kamu dari awal.'},
+    {type:'dialog', char:'nobita', text:'...8 jam?! Tapi— '},
+    {type:'dialog', char:'doraemon', text:'Setengah-setengah atau sungguh-sungguh, Nobita-kun?'},
+    {type:'narration', text:'Jeda panjang.'},
+    {type:'dialog', char:'nobita', text:'...Sungguh-sungguh. Ajari aku.'},
+    {type:'scene', label:'🏫 Keesokan Harinya — Hasil Ujian'},
+    {type:'narration', text:'Kertas ujian dibagikan kembali. Nobita menatap angka di atas kertasnya dengan napas tertahan.'},
+    {type:'dialog', char:'sensei', text:'Nobita-kun mendapat nilai 58. Ada peningkatan dari biasanya.'},
+    {type:'dialog', char:'gian', text:'Wah, lumayan Nobita!'},
+    {type:'dialog', char:'suneo', text:'Masih di bawahku sih... tapi ya, tidak jelek-jelek amat.'},
+    {type:'dialog', char:'nobita', text:em('(tersenyum kecil, berbisik ke Doraemon yang menunggu di luar jendela kelas)')+'... 58, Doraemon. Bukan 100. Tapi... aku yang kerjakan sendiri.'},
+    {type:'dialog', char:'doraemon', text:em('(senyum lebar dari luar jendela)')+'... Itu nilai terbaik yang pernah kamu dapat, Nobita-kun. Karena itu milikmu sepenuhnya. 💙'},
+  ]
+},
+{
+  id: 14,
+  title: 'Robot Pengganti Tidur',
+  subtitle: 'Tidur Sambil Belajar',
+  tags: ['Tidur','Sekolah','Lucu','Gadget'],
+  chars: ['doraemon','nobita','sensei','mama'],
+  synopsis: 'Doraemon mengeluarkan robot yang bisa menggantikan Nobita di sekolah saat Nobita tidur di rumah. Hasilnya tentu saja kacau.',
+  content: [
+    {type:'narration', text:'Pagi hari. Nobita yang masih mengantuk menggeliat di tempat tidur, tidak mau bangun.'},
+    {type:'dialog', char:'nobita', text:'Ngantuk banget~ Semalam nonton TV sampai jam 12~ Doraemon... ada alat buat pergi ke sekolah tanpa benar-benar ke sekolah nggak?'},
+    {type:'dialog', char:'doraemon', text:'...Ada. Tapi aku tidak yakin sebaiknya aku keluarkan.'},
+    {type:'dialog', char:'nobita', text:'Tolong dong~ Sekali ini aja~'},
+    {type:'dialog', char:'doraemon', text:'Oke, tapi ini risikonya KAMU yang tanggung ya. '+em('(mengeluarkan robot mungil persis mirip Nobita)')+'... Ini '+g('Robot Ganti Nobita')+'! Dia akan pergi ke sekolah sebagai kamu.'},
+    {type:'dialog', char:'nobita', text:'WAAAH! Persis banget mukanya!! Keren!!'},
+    {type:'dialog', char:'doraemon', text:'Dia bisa duduk, mengangguk, dan pura-pura menulis. Tapi TIDAK BISA menjawab pertanyaan yang kompleks.'},
+    {type:'dialog', char:'nobita', text:'Tenang! Sensei jarang tanya kok~'},
+    {type:'scene', label:'🏫 Di Sekolah — Ruang Kelas'},
+    {type:'narration', text:'Robot Nobita duduk manis di kursinya. Teman-teman sekelas tidak curiga sama sekali. Guru memulai pelajaran seperti biasa.'},
+    {type:'dialog', char:'sensei', text:'Baik anak-anak, kita lanjutkan pelajaran kemarin. Nobita-kun! Coba jawab soal nomor 5!'},
+    {type:'narration', text:'Robot Nobita menengok ke kanan, ke kiri, lalu kembali menatap guru. Lama. Sangat lama.'},
+    {type:'dialog', char:'sensei', text:'Nobita-kun? Kamu baik-baik saja?'},
+    {type:'narration', text:'Robot Nobita mengangguk-angguk.'},
+    {type:'dialog', char:'sensei', text:'Lalu jawablah soalnya!'},
+    {type:'narration', text:'Robot Nobita mengangguk lagi — kali ini lebih cepat.'},
+    {type:'dialog', char:'gian', text:em('(berbisik ke Suneo)')+'... Nobita kenapa aneh hari ini...?'},
+    {type:'dialog', char:'suneo', text:em('(berbisik balik)')+'... Kayak robot...'},
+    {type:'scene', label:'🏠 Kembali ke Rumah — Siang Hari'},
+    {type:'dialog', char:'sensei', text:em('(menelepon)')+'... Mama-san? Nobita-kun hari ini berperilaku sangat aneh di kelas. Saya ingin bicara...'},
+    {type:'dialog', char:'mama', text:'Aneh bagaimana, Sensei?'},
+    {type:'dialog', char:'sensei', text:'Dia mengangguk terus selama 3 jam dan tidak menjawab satu soal pun. Wajahnya juga... tampak sangat kaku.'},
+    {type:'dialog', char:'mama', text:'...'},
+    {type:'narration', text:'Lima menit kemudian, Nobita dibangunkan oleh tangan Mama yang mengguncang bahunya dengan SANGAT bersemangat.'},
+    {type:'dialog', char:'mama', text:'NOBITAAAAAA!!!'},
+    {type:'dialog', char:'nobita', text:'ADUUUUH!!! Mama!! Apa?!! Aku tidur!!'},
+    {type:'dialog', char:'doraemon', text:em('(bersembunyi di balik kasur)')+'... Aku bilang kan, risikonya kamu yang tanggung...'},
+  ]
+},
+{
+  id: 15,
+  title: 'Planet Mainan Nobita',
+  subtitle: 'Dunia Ciptaan Sendiri',
+  tags: ['Planet','Kreativitas','Gadget','Imajinasi'],
+  chars: ['doraemon','nobita','shizuka','gian','suneo'],
+  synopsis: 'Doraemon mengeluarkan alat yang bisa menciptakan planet kecil. Nobita membuat planetnya sendiri, tapi aturan-aturan yang ia buat ternyata berbalik padanya.',
+  content: [
+    {type:'narration', text:'Nobita bermimpi bisa punya dunia sendiri di mana dia yang jadi presiden dan tidak ada yang bisa memarahi dia.'},
+    {type:'dialog', char:'nobita', text:'Doraemon~ Aku mau punya dunia sendiri. Di mana aku yang berkuasa dan tidak ada PR!'},
+    {type:'dialog', char:'doraemon', text:'Kebetulan aku punya '+g('Planet Kit')+'! Bisa membuat planet mini seukuran taman bermain. Kamu bisa buat aturannya sendiri!'},
+    {type:'dialog', char:'nobita', text:'IDEAL BANGET!! Berikan!!'},
+    {type:'narration', text:'Doraemon mengeluarkan bola kecil yang bisa mengembang. Ketika dilempar ke langit terbuka, bola itu mengembang menjadi sebuah dunia kecil mengambang di atas taman — lengkap dengan tanah, pohon-pohon kecil, dan langit birunya sendiri.'},
+    {type:'dialog', char:'nobita', text:'WOW!! Planetku!! Aku mau taruh aturan: 1) Tidak ada PR. 2) Nobita selalu menang main. 3) Semua makanan gratis. 4) Gian tidak boleh menyanyi!'},
+    {type:'dialog', char:'gian', text:'ATURAN NOMOR 4 ITU TIDAK ADIL!!'},
+    {type:'dialog', char:'nobita', text:'Ini planet-ku, aku yang bikin aturan!'},
+    {type:'scene', label:'🌍 Di Dalam Planet Nobita'},
+    {type:'narration', text:'Saat semua teman masuk ke planet itu, aturan-aturan Nobita mulai berlaku. Setiap kali Nobita main games, dia menang — tapi lama-lama jadi tidak seru karena tidak ada tantangan.'},
+    {type:'dialog', char:'nobita', text:'Kok... nggak menyenangkan ya kalau menang terus...'},
+    {type:'dialog', char:'shizuka', text:'Memang. Kemenangan terasa berarti kalau ada perjuangan.'},
+    {type:'dialog', char:'suneo', text:'Dan "semua makanan gratis" ternyata bikin kita tidak menghargai makanannya.'},
+    {type:'dialog', char:'gian', text:'Dan aku jadi murung karena tidak bisa menyanyi. Padahal aku suka menyanyi!'},
+    {type:'dialog', char:'nobita', text:'...Hmm...'},
+    {type:'dialog', char:'doraemon', text:'Mau buat aturan baru?'},
+    {type:'dialog', char:'nobita', text:'Aku mau hapus semua aturan lama. '+em('(berpikir sejenak)')+'... Aturan baru planetku: kita bermain dengan jujur, menang dan kalah itu biasa, dan Gian boleh menyanyi — tapi hanya satu lagu per hari.'},
+    {type:'dialog', char:'gian', text:'...Aku terima itu. '+em('(mengangguk serius)')},
+    {type:'dialog', char:'doraemon', text:'Kamu baru saja belajar sesuatu yang banyak pemimpin dewasa butuh waktu bertahun-tahun untuk pahami, Nobita-kun.'},
+    {type:'dialog', char:'nobita', text:'Apa itu?'},
+    {type:'dialog', char:'doraemon', text:'Bahwa kekuasaan terbaik adalah yang digunakan untuk membuat orang lain bahagia, bukan untuk kepentingan diri sendiri. 🌟'},
+  ]
+},
+{
+  id: 16,
+  title: 'Pena Ajaib yang Menghidupkan Gambar',
+  subtitle: 'Gambar Menjadi Nyata',
+  tags: ['Seni','Gambar','Gadget','Kreativitas'],
+  chars: ['doraemon','nobita','shizuka'],
+  synopsis: 'Doraemon mengeluarkan pena ajaib yang membuat apa pun yang digambar menjadi nyata. Nobita menggambar berbagai hal — dengan hasil yang tidak selalu seperti yang ia bayangkan.',
+  content: [
+    {type:'narration', text:'Shizuka sedang menggambar bunga-bunga indah di buku sketsanya. Nobita yang tidak bisa menggambar dengan baik merasa iri.'},
+    {type:'dialog', char:'nobita', text:'Shizuka-chan bisa gambar indah banget... aku kalau gambar, kucing-ku malah kelihatan kayak tikus...'},
+    {type:'dialog', char:'doraemon', text:'Hmm~ Aku punya '+g('Pena Hidup')+'! Apa pun yang kamu gambar dengan pena ini akan menjadi nyata!'},
+    {type:'dialog', char:'nobita', text:'NYATA?! Waah!! Kasih aku!!'},
+    {type:'dialog', char:'doraemon', text:'Tapi hati-hati — alat ini benar-benar menghidupkan apa pun. Jadi kalau kamu gambar sesuatu yang berbahaya— '},
+    {type:'dialog', char:'nobita', text:'Tenang, aku gambar hal-hal baik kok!'},
+    {type:'narration', text:'Nobita langsung menggambar dorayaki. Seketika, sebuah dorayaki muncul di atas kertas, kemudian jatuh ke tanah dalam keadaan nyata dan bisa dimakan.'},
+    {type:'dialog', char:'nobita', text:'WOW!! BISA DIMAKAN!! Enak lagi!!'},
+    {type:'dialog', char:'shizuka', text:'Luar biasa! Coba aku gambar bunga mawar— '+em('(menggambar dengan teliti)')+'... Oh! Harum sekali! 🌹'},
+    {type:'dialog', char:'nobita', text:'Kalau aku gambar... naga!! '+em('(mulai menggambar dengan semangat)') },
+    {type:'dialog', char:'doraemon', text:'Nobita— '},
+    {type:'narration', text:'Naga hasil gambar Nobita memang menjadi nyata — tapi karena kemampuan gambar Nobita yang "unik", naga itu keluar dalam wujud makhluk tidak jelas yang bingung sendiri dengan wujudnya.'},
+    {type:'dialog', char:'naga versi nobita', text:'...Aku... ini aku? Aku makhluk apa...?'},
+    {type:'dialog', char:'nobita', text:'K-kamu naga! Naga! '+em('(berbisik panik)')},
+    {type:'dialog', char:'naga versi nobita', text:'Aku melihat cermin dan tidak mengenali diriku sendiri... ini menyedihkan...'},
+    {type:'dialog', char:'doraemon', text:em('(menahan tawa)')+'... Nobita-kun... naga-mu kelihatan depresi.'},
+    {type:'dialog', char:'shizuka', text:em('(tertawa kecil tapi berusaha sopan)')},
+    {type:'dialog', char:'nobita', text:'DIAM SEMUA! Aku gambar ulang!'},
+    {type:'narration', text:'Kali ini Nobita meminta Shizuka menggambar naga lebih dulu, lalu Nobita yang menghidupkannya. Hasilnya jauh lebih memuaskan — dan naga itu terbang mengelilingi taman dengan anggun sebelum perlahan menghilang kembali ke kertas saat pena dijauhkan.'},
+    {type:'dialog', char:'shizuka', text:'Bekerja sama menghasilkan sesuatu yang jauh lebih indah dari bekerja sendiri~ ✨'},
+  ]
+},
+{
+  id: 17,
+  title: 'Doraemon Sakit!',
+  subtitle: 'Hari Tanpa Gadget',
+  tags: ['Emosional','Persahabatan','Kesehatan','Nobita'],
+  chars: ['doraemon','nobita','mama','dorami'],
+  synopsis: 'Doraemon tiba-tiba tidak bisa berfungsi karena baterainya habis. Nobita harus mengurus Doraemon dan menyadari betapa ia menyayangi teman robotnya itu.',
+  content: [
+    {type:'narration', text:'Pagi itu, Doraemon tidak bangun tepat waktu. Hal yang sangat tidak biasa. Nobita yang hendak meminta bantuan menemukan Doraemon masih tergeletak di tatami dengan mata redup.'},
+    {type:'dialog', char:'nobita', text:'Doraemon? Hei, Doraemon! Bangun!'},
+    {type:'dialog', char:'doraemon', text:'...Nobita-kun... aku rasa... bateriku hampir habis... sudah lama tidak di-charge...'},
+    {type:'dialog', char:'nobita', text:'Baterai?! Kamu punya baterai?! Dimana charger-nya?!'},
+    {type:'dialog', char:'doraemon', text:'Di... kantong ajaib... tapi aku tidak punya tenaga untuk meraihnya...'},
+    {type:'narration', text:'Nobita panik. Dia merogoh kantong Doraemon hati-hati — dan terkejut dengan betapa banyaknya benda yang ada di sana — sampai akhirnya menemukan kabel kecil yang tampak seperti charger.'},
+    {type:'dialog', char:'nobita', text:'Ini kan?! Gimana cara pakainya?!'},
+    {type:'dialog', char:'doraemon', text:'...Tempelkan ke telingaku... 20 menit sudah cukup...'},
+    {type:'narration', text:'Nobita melakukan persis yang diminta. Lalu dia duduk di samping Doraemon, menunggu, tidak kemana-mana.'},
+    {type:'dialog', char:'nobita', text:em('(duduk memeluk lutut, berbisik)')+'... Doraemon... jangan kenapa-kenapa ya... aku nggak mau tanpa kamu...'},
+    {type:'dialog', char:'mama', text:em('(mengintip dari pintu)')+'... Nobita sedang ngapain?'},
+    {type:'scene', label:'🌸 20 Menit Kemudian'},
+    {type:'narration', text:'Mata Doraemon bersinar kembali dengan cahaya biru yang familiar. Ia duduk perlahan dan meregangkan lengannya.'},
+    {type:'dialog', char:'doraemon', text:'...Uhh... terima kasih, Nobita-kun. Kamu yang charge aku?'},
+    {type:'dialog', char:'nobita', text:'Iya! '+em('(lega bukan main)')+'... Kamu baik-baik saja?'},
+    {type:'dialog', char:'doraemon', text:'Sudah penuh lagi. 100 persen. '+em('(senyum lebar)')+'... Kamu tidak kemana-mana tadi?'},
+    {type:'dialog', char:'nobita', text:'Kemana lagi sih... kamu yang sakit~'},
+    {type:'dialog', char:'doraemon', text:'...Nobita-kun. '+em('(nada lebih lembut dari biasanya)')},
+    {type:'dialog', char:'nobita', text:'Apa?'},
+    {type:'dialog', char:'doraemon', text:'Makasih, ya. Sungguh.'},
+    {type:'dialog', char:'nobita', text:'...Sama-sama. '+em('(berpaling, blushing)') +'... Jangan sakit lagi. Nggak ada yang bisa beres kalau kamu tiduran terus.'},
+    {type:'dialog', char:'doraemon', text:em('(tertawa pelan)')+'... Iya. Aku janji. 💙'},
+    {type:'narration', text:'Hari itu, untuk pertama kalinya, Nobita yang merawat Doraemon — bukan sebaliknya. Dan terasa lebih natural dari yang pernah ia bayangkan.'},
+  ]
+},
+{
+  id: 18,
+  title: 'Mesin Pemenang Lomba',
+  subtitle: 'Lomba Lari Sekolah',
+  tags: ['Olahraga','Lomba','Persaingan','Sportivitas'],
+  chars: ['doraemon','nobita','gian','suneo','sensei'],
+  synopsis: 'Ada lomba lari di sekolah. Nobita ingin memenangkannya dengan gadget, tapi Doraemon mengajarinya arti sportivitas yang sesungguhnya.',
+  content: [
+    {type:'narration', text:'Pengumuman lomba lari tahunan sekolah membuat Nobita langsung merasa mual. Dia tahu persis ia akan kalah.'},
+    {type:'dialog', char:'sensei', text:'Lomba lari 100 meter akan diadakan besok! Hadiahnya trofi emas dan sertifikat prestasi!'},
+    {type:'dialog', char:'gian', text:'Pasti aku yang menang! Kaki aku kan paling kuat!'},
+    {type:'dialog', char:'suneo', text:'Hmph, aku sudah latihan jogging setiap pagi. Lihat saja siapa yang menang.'},
+    {type:'dialog', char:'nobita', text:em('(berbisik ke Doraemon)')+'... Doraemon... ada alat buat bikin aku lari cepat?'},
+    {type:'dialog', char:'doraemon', text:'Kamu mau menang dengan alat atau dengan kemampuanmu sendiri?'},
+    {type:'dialog', char:'nobita', text:'Yang penting menang dulu~'},
+    {type:'dialog', char:'doraemon', text:'Nobita-kun. Kalau kamu menang karena alat... kamu tidak sungguh-sungguh menang. Yang dapat trofi adalah alat itu, bukan kamu.'},
+    {type:'dialog', char:'nobita', text:'Tapi trofinya tetap milikku kan?'},
+    {type:'dialog', char:'doraemon', text:'Apakah kamu akan merasa bangga memegangnya?'},
+    {type:'narration', text:'Jeda. Nobita memikirkan trofi itu di tangannya — mengetahui dalam hati bahwa itu bukan benar-benar hasil usahanya.'},
+    {type:'dialog', char:'nobita', text:'...Mungkin tidak.'},
+    {type:'dialog', char:'doraemon', text:'Kalau begitu, malam ini kita latihan lari. Setengah jam. Ayo!'},
+    {type:'scene', label:'🏃 Hari Lomba'},
+    {type:'narration', text:'Peluit start berbunyi. Nobita berlari sekuat tenaga — memang tidak secepat Gian atau Suneo, tapi dia berlari dengan sungguh-sungguh.'},
+    {type:'narration', text:'Nobita finis di posisi ke-4 dari 12 peserta. Bukan juara, tapi jauh di atas perkiraan semua orang termasuk dirinya sendiri.'},
+    {type:'dialog', char:'sensei', text:'Nobita-kun! Peningkatan yang luar biasa! Biasanya kamu finis paling akhir!'},
+    {type:'dialog', char:'gian', text:'...Eh, Nobita nggak terakhir hari ini?! '+em('(kaget beneran)')},
+    {type:'dialog', char:'suneo', text:'...Nggak jelek, Nobita. '+em('(enggan mengakui)')},
+    {type:'dialog', char:'nobita', text:em('(ngos-ngosan tapi senyum)')+'... Doraemon! Lihat aku! Ke-4!'},
+    {type:'dialog', char:'doraemon', text:em('(tepuk tangan dari tepi lapangan)')+'... Luar biasa, Nobita-kun!! Itu semua kamu! 🎉'},
+    {type:'dialog', char:'nobita', text:'Aku nggak menang tapi... rasanya kok enak ya?'},
+    {type:'dialog', char:'doraemon', text:'Karena yang kamu rasakan itu namanya pencapaian. Bukan hadiah — tapi rasa puas dari dalam. Lebih berharga dari trofi emas manapun.'},
+  ]
+},
+{
+  id: 19,
+  title: 'Alam Semesta di Dalam Kamar',
+  subtitle: 'Planetarium Pribadi',
+  tags: ['Luar Angkasa','Gadget','Edukasi','Malam'],
+  chars: ['doraemon','nobita','shizuka'],
+  synopsis: 'Doraemon mengubah kamar Nobita menjadi planetarium bintang-bintang. Nobita dan Shizuka menghabiskan malam yang luar biasa di bawah langit buatan yang sempurna.',
+  content: [
+    {type:'narration', text:'Malam yang berawan. Nobita ingin melihat bintang tapi langit tertutup awan tebal. Shizuka yang kebetulan berkunjung juga kecewa.'},
+    {type:'dialog', char:'nobita', text:'Doraemon~ Langitnya awan semua. Nggak bisa lihat bintang~'},
+    {type:'dialog', char:'shizuka', text:'Sayang sekali, padahal tadi di buku atlas astronomi ada konstelasi indah sekali...'},
+    {type:'dialog', char:'doraemon', text:'Kalau begitu... '+em('(senyum misterius)')+'... bintangnya kita bawa ke sini saja.'},
+    {type:'narration', text:'Doraemon mengeluarkan sebuah perangkat kecil berbentuk bola kristal dan meletakkannya di tengah kamar. Kemudian meminta semua lampu dimatikan.'},
+    {type:'dialog', char:'doraemon', text:'Ini '+g('Planetarium Doraemon')+'! Siap?'},
+    {type:'dialog', char:'nobita', text:'Siap!'},
+    {type:'narration', text:'Doraemon mengaktifkan perangkat itu. Dalam sekejap, seluruh dinding, langit-langit, dan lantai kamar Nobita dipenuhi oleh proyeksi bintang-bintang yang begitu realistis hingga Shizuka menahan napas.'},
+    {type:'dialog', char:'shizuka', text:'...Astaga... '+em('(berbisik, menatap ke atas)')+'... ini... seperti benar-benar di bawah langit malam...'},
+    {type:'dialog', char:'nobita', text:'WOW!! Bintang banyak banget!! Yang itu Orion kan, Doraemon?!'},
+    {type:'dialog', char:'doraemon', text:'Benar! Dan yang berkelip kemerahan itu Antares — bintang raksasa merah di rasi Scorpius. Ukurannya 700 kali lebih besar dari Matahari!'},
+    {type:'dialog', char:'shizuka', text:'Dan yang bergerak perlahan itu... planet?'},
+    {type:'dialog', char:'doraemon', text:'Mars! Perjalanan 8 bulan dengan roket dari Bumi. Dari sini terlihat seperti bintang kecil kemerahan.'},
+    {type:'narration', text:'Mereka berbaring di lantai, memandang "langit" di atas mereka. Planetarium itu bahkan menampilkan Bimasakti — jalur putih keperakan yang membentang dari satu sisi kamar ke sisi lainnya.'},
+    {type:'dialog', char:'nobita', text:'Shizuka-chan... kita terlihat sangat kecil ya, kalau dibanding semua ini...'},
+    {type:'dialog', char:'shizuka', text:'Tapi justru itu yang membuatnya indah. Kita ini bagian kecil dari sesuatu yang sangat besar dan luar biasa.'},
+    {type:'dialog', char:'doraemon', text:'Dan meski kecil... setiap dari kalian itu punya bintangnya sendiri. '+em('(menunjuk satu bintang terang)')+'... Itu Nobita Star. Aku yang namai tadi.'},
+    {type:'dialog', char:'nobita', text:'...Kamu serius?'},
+    {type:'dialog', char:'doraemon', text:'...Tidak. Tapi seharusnya ada bintang dengan namamu di sana. 😊'},
+    {type:'dialog', char:'nobita', text:'DORAEMON!!'},
+    {type:'narration', text:'Tawa kecil mereka bergema di antara bintang-bintang buatan yang seindah aslinya.'},
+  ]
+},
+{
+  id: 20,
+  title: 'Surat dari Masa Depan',
+  subtitle: 'Pesan Nobita Dewasa',
+  tags: ['Waktu','Emosional','Masa Depan','Motivasi'],
+  chars: ['doraemon','nobita'],
+  synopsis: 'Sebuah surat tiba dari Nobita di masa depan untuk Nobita yang sekarang. Isinya mengharukan dan penuh makna.',
+  content: [
+    {type:'narration', text:'Suatu pagi, sebuah amplop kecil jatuh dari laci meja belajar Nobita — dari dalam, bukan dari luar. Tulisan di amplop itu membuatnya tertegun: "Untuk Nobita-ku yang sekarang. Dari Nobita yang sudah dewasa."'},
+    {type:'dialog', char:'nobita', text:'Doraemon... ini apa?! '+em('(memegang amplop dengan tangan gemetar)')},
+    {type:'dialog', char:'doraemon', text:'...Surat dari mesin waktu. '+em('(memandang serius)')+'... Tampaknya kamu di masa depan memutuskan untuk mengirim pesan.'},
+    {type:'dialog', char:'nobita', text:'Aku... yang dewasa? Nulis surat buat aku yang sekarang?'},
+    {type:'dialog', char:'doraemon', text:'Buka saja. Itu hakmu.'},
+    {type:'narration', text:'Dengan tangan gemetar, Nobita membuka amplop dan membaca:'},
+    {type:'narration', text:'"Nobita-ku yang sekarang. Aku tidak akan bilang banyak — kamu tidak suka baca yang panjang-panjang, aku tahu itu karena aku juga kamu. Tapi dengarkan ini baik-baik: tidak semua hal yang sekarang terasa berat akan tetap berat. Kamu akan tersandung, gagal, dan kadang menangis di kamar. Itu tidak apa-apa. Yang penting — jangan berhenti. Doraemon ada di sisimu bukan karena kamu lemah, tapi karena kamu layak dibantu. Dan suatu hari nanti, kamu yang akan jadi seseorang yang membantu orang lain. Aku percaya ini, karena aku sudah membuktikannya. — Nobi Nobita, 28 tahun."'},
+    {type:'narration', text:'Nobita membaca surat itu tiga kali. Lalu melipatnya rapi dan menyimpannya di saku kemejanya.'},
+    {type:'dialog', char:'nobita', text:'...Doraemon.'},
+    {type:'dialog', char:'doraemon', text:'Apa, Nobita-kun?'},
+    {type:'dialog', char:'nobita', text:'Aku mau belajar lebih sungguh-sungguh hari ini.'},
+    {type:'narration', text:'Doraemon mengedipkan matanya yang bulat besar, dan untuk sesaat, cahaya yang terpancar dari tubuh birunya terasa lebih hangat dari biasanya.'},
+    {type:'dialog', char:'doraemon', text:'Oke. Ayo mulai. Dari mana?'},
+    {type:'dialog', char:'nobita', text:'Matematika. Yang paling susah dulu.'},
+    {type:'dialog', char:'doraemon', text:'...Kamu baru saja membuat hatiku bangga, Nobita-kun. 💙'},
+  ]
+},
+// Episodes 21-45 condensed but complete
+{
+  id: 21,
+  title: 'Sepatu Super Cepat',
+  subtitle: 'Lomba Lari Kilat',
+  tags: ['Gadget','Olahraga','Kecepatan'],
+  chars: ['doraemon','nobita','gian','suneo'],
+  synopsis: 'Sepatu ajaib membuat Nobita berlari supercepat, tapi tidak bisa berhenti!',
+  content: [
+    {type:'narration', text:'Doraemon mengeluarkan '+g('Sepatu Super Speed')+'yang membuat pemakainya berlari secepat angin. Nobita memakainya untuk pamer kepada Gian dan Suneo.'},
+    {type:'dialog', char:'nobita', text:'Lihat ini! SATU! DUA! TIGA— WAAAAH KOK NGGAK BISA BERHENTIIIII!!!'},
+    {type:'dialog', char:'doraemon', text:'NOBITA! AKU LUPA BILANG — TOMBOL REM-NYA DI TUMIT KANAN!!'},
+    {type:'dialog', char:'gian', text:'...Dia hilang ke arah mana?'},
+    {type:'dialog', char:'suneo', text:'Kayaknya ke arah stasiun kereta...'},
+    {type:'dialog', char:'doraemon', text:'NOBITA! TUMIT KANAN!!!!'},
+    {type:'narration', text:'Nobita berlari mengelilingi seluruh Nerima dua kali sebelum akhirnya menemukan tombol rem. Waktu tempuhnya? 4 menit 23 detik. Rekor dunia, tapi tidak ada saksi yang dipercaya.'},
+    {type:'dialog', char:'nobita', text:em('(ngos-ngosan)')+'... Doraemon... tolong... tidak lagi...'},
+    {type:'dialog', char:'doraemon', text:'Setidaknya kamu olahraga hari ini.'},
+  ]
+},
+{
+  id: 22,
+  title: 'Mesin Pengubah Mimpi',
+  subtitle: 'Mimpi yang Menjadi Kenyataan?',
+  tags: ['Mimpi','Gadget','Malam','Emosional'],
+  chars: ['doraemon','nobita','shizuka'],
+  synopsis: 'Doraemon mengeluarkan alat yang mengubah mimpi menjadi kenyataan sementara. Nobita bermimpi tentang hal yang sangat ia dambakan.',
+  content: [
+    {type:'narration', text:'Doraemon mengeluarkan '+g('Kacamata Mimpi Nyata')+'— saat dipakai saat tidur, mimpi terasa sepenuhnya nyata selama 8 jam.'},
+    {type:'dialog', char:'nobita', text:'Aku mau mimpi apa ya... '+em('(berpikir keras)')+'... Aku mau mimpi jadi juara kelas dan Shizuka-chan bangga sama aku!'},
+    {type:'dialog', char:'doraemon', text:'Silakan~ Tapi ingat, saat bangun kamu harus bedakan mana nyata mana mimpi.'},
+    {type:'narration', text:'Di dalam mimpinya, Nobita mendapat nilai 100 dan semua teman memujinya. Shizuka tersenyum padanya dengan bangga. Semuanya terasa sempurna.'},
+    {type:'narration', text:'Saat bangun, Nobita diam sejenak. Lalu tersenyum.'},
+    {type:'dialog', char:'nobita', text:'Doraemon... mimpiku tadi bikin aku sadar satu hal.'},
+    {type:'dialog', char:'doraemon', text:'Apa itu?'},
+    {type:'dialog', char:'nobita', text:'Aku ingin hal-hal itu jadi beneran. Bukan dari mimpi. Jadi aku harus usaha sungguhan.'},
+    {type:'dialog', char:'doraemon', text:'Nah itu dia. Mimpi terbaik adalah yang menginspirasimu untuk bangun dan bekerja keras. 🌟'},
+  ]
+},
+{
+  id: 23,
+  title: 'Dorami Berkunjung!',
+  subtitle: 'Adik Doraemon yang Hebat',
+  tags: ['Dorami','Keluarga','Robot','Lucu'],
+  chars: ['doraemon','nobita','dorami','mama'],
+  synopsis: 'Dorami, adik perempuan Doraemon, berkunjung. Ia jauh lebih efisien dari Doraemon dan Nobita merasa sedikit minder.',
+  content: [
+    {type:'narration', text:'Suatu pagi yang cerah, laci meja Nobita bergetar dan dari dalamnya muncul robot mungil berwarna kuning dengan hiasan bunga di kepala.'},
+    {type:'dialog', char:'dorami', text:'Halo semua~ Aku Dorami! Adik Doraemon! Datang berkunjung~ 🌸'},
+    {type:'dialog', char:'doraemon', text:'D-Dorami?! Kamu tidak bilang mau datang!'},
+    {type:'dialog', char:'dorami', text:'Surprise! '+em('(melihat sekeliling)')+'... Wah, kamar Nobita-kun berantakan sekali. Tunggu sebentar~'},
+    {type:'narration', text:'Dalam 5 menit, Dorami membereskan seluruh kamar Nobita hingga bersih dan rapi — menggunakan gadget yang berbeda dari Doraemon.'},
+    {type:'dialog', char:'nobita', text:'WOW!! Lebih cepat dari Doraemon!!'},
+    {type:'dialog', char:'doraemon', text:'...Aku juga bisa. Cuma... tidak mau. '+em('(menunduk)')},
+    {type:'dialog', char:'dorami', text:'Kak Doraemon memang tipe yang membiarkan orang belajar sendiri~ Cara mendidik yang baik sebetulnya!'},
+    {type:'dialog', char:'doraemon', text:'...Betul! Itu yang aku maksud dari tadi!'},
+    {type:'dialog', char:'nobita', text:'Kamu dan Doraemon kelihatan beda banget...'},
+    {type:'dialog', char:'dorami', text:'Kami memang beda. Kak Doraemon lebih spontan dan hangat. Aku lebih terorganisir. Tapi kami sama-sama sayang sama kalian, Nobita-kun~ 💛'},
+    {type:'dialog', char:'mama', text:em('(mengintip dari pintu)')+'... Kamar Nobita... bersih?! SIAPA YANG BERESIN?!'},
+    {type:'dialog', char:'dorami', text:'Saya, Mama-san! Saya Dorami, adik Doraemon~'},
+    {type:'dialog', char:'mama', text:'...Tolong tinggal di sini selamanya.'},
+    {type:'dialog', char:'doraemon', text:'M-Mama-san?!!'},
+  ]
+},
+{
+  id: 24,
+  title: 'Topi Pengubah Suasana Hati',
+  subtitle: 'Semua Jadi Bahagia?',
+  tags: ['Gadget','Emosi','Lucu','Persahabatan'],
+  chars: ['doraemon','nobita','gian','suneo','shizuka'],
+  synopsis: 'Topi ajaib yang membuat semua orang di sekitarnya ikut merasakan emosi si pemakai. Gian memakai dan semua jadi takut.',
+  content: [
+    {type:'narration', text:'Doraemon mengeluarkan '+g('Topi Emosi Menular')+'— siapapun yang berada dalam radius 10 meter dari pemakainya akan merasakan emosi yang sama.'},
+    {type:'dialog', char:'nobita', text:'Cobain ke Gian! Kalau dia pakai terus marah, semua akan ikut marah!'},
+    {type:'dialog', char:'doraemon', text:'Itu bukan ide yang baik, Nobita-kun— '},
+    {type:'narration', text:'Sudah terlambat. Gian melihat topi itu dan langsung memakainya.'},
+    {type:'dialog', char:'gian', text:'Topi keren! Aku mau pakai!'},
+    {type:'narration', text:'Gian yang sedang dalam suasana hati yang... campur aduk membuat semua teman di sekitarnya bergantian merasa bingung, marah, lalu tertawa terbahak-bahak dalam hitungan detik.'},
+    {type:'dialog', char:'suneo', text:'A-aku kenapa tiba-tiba sedih?! Sekarang kenapa tiba-tiba tertawa?!'},
+    {type:'dialog', char:'shizuka', text:'Ini aneh sekali! Aku nggak bisa kontrol perasaanku!'},
+    {type:'dialog', char:'gian', text:'...HEI KENAPA KALIAN SEMUA KAYAK GILA?!'},
+    {type:'dialog', char:'doraemon', text:'GIAN LEPAS TOPINYA!!'},
+    {type:'narration', text:'Saat topi dilepas, semua kembali normal — dengan muka bingung satu sama lain.'},
+    {type:'dialog', char:'nobita', text:'...Itu pengalaman yang sangat aneh.'},
+    {type:'dialog', char:'doraemon', text:'Pelajarannya: emosi itu menular. Makanya jaga mood baik-baik — kamu mempengaruhi orang-orang di sekitarmu!'},
+  ]
+},
+{
+  id: 25,
+  title: 'Rumah Pohon di Awan',
+  subtitle: 'Istana di Atas Langit',
+  tags: ['Rumah','Awan','Petualangan','Fantasi'],
+  chars: ['doraemon','nobita','shizuka','gian','suneo'],
+  synopsis: 'Doraemon membangun rumah pohon di atas awan untuk semua teman. Mereka menghabiskan hari yang tak terlupakan di sana.',
+  content: [
+    {type:'narration', text:'Doraemon mengeluarkan '+g('Kit Rumah Awan')+'dan dalam hitungan menit, sebuah rumah pohon mungil tapi nyaman berdiri di atas awan besar yang mengapung.'},
+    {type:'dialog', char:'nobita', text:'INI RUMAH KITA DI AWAN!! Kita hidup di atas langit sekarang!!!'},
+    {type:'dialog', char:'shizuka', text:'Seperti dongeng~ Dari sini kita bisa lihat matahari terbenam di atas awan...!'},
+    {type:'dialog', char:'gian', text:'Ini... bagus juga ya. '+em('(pelan-pelan, tidak mau kelihatan kagum)')},
+    {type:'dialog', char:'suneo', text:'Villa keluargaku di pantai memang mewah, tapi pemandangan ini... '+em('(tidak bisa menyelesaikan kalimat)')},
+    {type:'narration', text:'Mereka menghabiskan seharian di rumah awan itu — makan siang bersama, melihat burung-burung terbang di bawah mereka, dan menonton matahari terbenam dari ketinggian yang belum pernah ada manusia biasa yang merasakan.'},
+    {type:'dialog', char:'nobita', text:'Doraemon... terima kasih.'},
+    {type:'dialog', char:'doraemon', text:'Untuk apa?'},
+    {type:'dialog', char:'nobita', text:'Untuk semua ini. Untuk setiap hari yang kamu buat jadi ajaib.'},
+    {type:'dialog', char:'doraemon', text:'Kamu yang membuat hidupku berarti, Nobita-kun. Percayalah. 💙'},
+  ]
+},
+{
+  id: 26, title: 'Kamera Pembeku Waktu', subtitle: 'Foto yang Menghentikan Dunia',
+  tags: ['Gadget','Waktu','Foto','Lucu'], chars: ['doraemon','nobita','gian'],
+  synopsis: 'Kamera yang membekukan waktu saat foto diambil. Nobita menggunakannya untuk kabur dari Gian.',
+  content: [
+    {type:'narration', text:'Doraemon mengeluarkan '+g('Kamera Beku Waktu')+'— setiap foto yang diambil membekukan dunia selama 30 detik, kecuali si pengambil foto.'},
+    {type:'dialog', char:'nobita', text:'SEMPURNA! Kalau Gian mau pukul aku, aku foto dia, kabur, lalu waktu berjalan lagi tapi dia sudah nggak dapat aku!'},
+    {type:'dialog', char:'doraemon', text:'Itu memang logis secara teknis, tapi— '},
+    {type:'dialog', char:'gian', text:em('(muncul tiba-tiba)')+'... NOBITA! SINI KAU!!'},
+    {type:'dialog', char:'nobita', text:'JEPRET!!'},
+    {type:'narration', text:'Dunia membeku. Gian tersenyum seram dalam pose frozen. Nobita berlari sejauh mungkin. 30 detik kemudian— JEPRET lagi oleh Nobita.'},
+    {type:'dialog', char:'nobita', text:'JEPRET! JEPRET! JEPRET!'},
+    {type:'dialog', char:'doraemon', text:'Baterainya 10 foto! Kamu sudah pakai 8!!'},
+    {type:'dialog', char:'nobita', text:'MASIH ADA 2!!'},
+    {type:'narration', text:'Nobita berhasil kabur. Tapi keesokan harinya Gian menemukan kamera itu dan membekukan Nobita untuk satu jam penuh. Karma itu nyata.'},
+  ]
+},
+{
+  id: 27, title: 'Doraemon Jadi Guru', subtitle: 'Pelajaran Robot Abad ke-22',
+  tags: ['Edukasi','Sekolah','Lucu','Robot'], chars: ['doraemon','nobita','shizuka','gian','suneo','sensei'],
+  synopsis: 'Guru kelas sakit dan Doraemon diminta mengajar untuk satu hari. Hasilnya mengejutkan semua orang.',
+  content: [
+    {type:'narration', text:'Sensei jatuh sakit mendadak. Kepala sekolah bingung mencari pengganti. Doraemon yang kebetulan ada di dekat sekolah ditarik masuk.'},
+    {type:'dialog', char:'doraemon', text:'B-baiklah... aku akan coba mengajar!'},
+    {type:'dialog', char:'gian', text:'Eh? Robot itu yang ngajar?!'},
+    {type:'dialog', char:'doraemon', text:'Hari ini kita tidak belajar dari buku! '+em('(mengeluarkan berbagai gadget)')+'... Kita belajar dengan PENGALAMAN!'},
+    {type:'narration', text:'Doraemon mengajarkan fisika dengan membuat benda-benda melayang, matematika dengan membuat bentuk geometri dari cahaya, dan sejarah dengan proyeksi hologram kejadian masa lalu.'},
+    {type:'dialog', char:'shizuka', text:'Ini... metode mengajar yang revolusioner!'},
+    {type:'dialog', char:'suneo', text:'Aku... mengerti pelajaran lebih cepat dari biasanya...'},
+    {type:'dialog', char:'gian', text:'Sains itu... keren juga ternyata?!'},
+    {type:'dialog', char:'nobita', text:'Doraemon keren banget ngajarnya! Nggak ngantuk sama sekali!!'},
+    {type:'dialog', char:'doraemon', text:'Belajar tidak harus membosankan. Dunia ini sendiri adalah ruang kelas terbesar yang ada. 🌍'},
+    {type:'narration', text:'Sensei yang pulih keesokan harinya mendapati seluruh kelas meminta pelajaran seperti kemarin. Ia tidak tahu harus merasa tersinggung atau bangga.'},
+  ]
+},
+{
+  id: 28, title: 'Perjalanan ke Dinosaurus', subtitle: 'Mesin Waktu ke Masa Prasejarah',
+  tags: ['Dinosaurus','Mesin Waktu','Petualangan','Prehistori'], chars: ['doraemon','nobita','shizuka','gian','suneo'],
+  synopsis: 'Mereka semua pergi ke zaman dinosaurus menggunakan mesin waktu. Bertemu dinosaurus sungguhan adalah pengalaman luar biasa — dan menakutkan.',
+  content: [
+    {type:'narration', text:'Menggunakan laci mesin waktu Doraemon, lima sekawan melompat mundur 65 juta tahun ke era Cretaceous.'},
+    {type:'dialog', char:'nobita', text:'WOW! DINOSAURUS BENERAN!!'},
+    {type:'dialog', char:'shizuka', text:'Itu... Triceratops! Beneran! Seperti di buku!'},
+    {type:'dialog', char:'gian', text:'Besar banget... '+em('(suara lebih pelan dari biasanya)')},
+    {type:'narration', text:'Seekor T-Rex muncul dari balik pepohonan raksasa. Tanah bergetar setiap langkahnya.'},
+    {type:'dialog', char:'suneo', text:'T-TYRANNOSAURUS REX!!!!'},
+    {type:'dialog', char:'nobita', text:'LAAAAARI!!!'},
+    {type:'narration', text:'Kelima anak itu berlari sekencang mungkin kembali ke arah mesin waktu sambil dikejar T-Rex. Doraemon mengeluarkan '+g('Gelang Penenang Hewan')+'dan berhasil menghentikan dinosaurus itu.'},
+    {type:'dialog', char:'doraemon', text:'Masuk semua! CEPAT!'},
+    {type:'narration', text:'Setelah semua selamat kembali ke zaman modern, mereka duduk ngos-ngosan di taman Nerima.'},
+    {type:'dialog', char:'nobita', text:'...Itu tadi T-Rex sungguhan...'},
+    {type:'dialog', char:'gian', text:'...Aku akui aku takut.'},
+    {type:'dialog', char:'suneo', text:'Semua takut. Tidak perlu ditambah komentar.'},
+    {type:'dialog', char:'shizuka', text:'Tapi sungguh luar biasa... Kita benar-benar melihat hewan purba itu hidup...!'},
+    {type:'dialog', char:'doraemon', text:'Lain kali, kita pakai alat pengaman dulu sebelum berangkat. 🦕'},
+  ]
+},
+{
+  id: 29, title: 'Tangan Panjang Ajaib', subtitle: 'Meraih yang Tak Terjangkau',
+  tags: ['Gadget','Lucu','Sehari-hari'], chars: ['doraemon','nobita','mama'],
+  synopsis: 'Gadget yang membuat tangan bisa memanjang sesuka hati. Nobita menggunakannya untuk mengambil snack yang disembunyikan Mama.',
+  content: [
+    {type:'narration', text:'Mama menyembunyikan snack Nobita di rak paling atas lemari dapur yang tidak terjangkau.'},
+    {type:'dialog', char:'nobita', text:'Doraemon! Ada '+g('Tangan Panjang')+'nggak?!'},
+    {type:'dialog', char:'doraemon', text:'Ada... tapi kamu mau ambil apa?'},
+    {type:'dialog', char:'nobita', text:'Snack-ku yang disembunyiin Mama~'},
+    {type:'dialog', char:'doraemon', text:'...Aku bantu, tapi kalau ketahuan, itu urusanmu ya.'},
+    {type:'narration', text:'Nobita memakai sarung tangan elastis ajaib dan tangannya memanjang ke dapur, meraih rak atas — tepat saat Mama masuk dari pintu belakang.'},
+    {type:'dialog', char:'mama', text:'...NOBITA!! TANGAN ITU APA?!!!'},
+    {type:'dialog', char:'nobita', text:'BUKAN TANGAN ASLI MA— ADUUUH!!'},
+    {type:'dialog', char:'doraemon', text:'...Aku sudah bilang tadi. '+em('(menghela napas)')},
+    {type:'narration', text:'Nobita kena hukuman cuci piring dua hari. Snack tetap di rak atas. Doraemon menyimpan gadget itu lebih jauh di dalam kantongnya.'},
+  ]
+},
+{
+  id: 30, title: 'Festival Bintang Tanabata', subtitle: 'Keinginan yang Terkabul',
+  tags: ['Festival','Bintang','Harapan','Emosional'], chars: ['doraemon','nobita','shizuka','gian','suneo'],
+  synopsis: 'Festival Tanabata tiba. Semua menulis harapan di kertas. Doraemon membuat harapan-harapan itu terbang benar-benar ke bintang.',
+  content: [
+    {type:'narration', text:'Festival Tanabata — malam di mana tradisi menulis harapan di kertas warna-warni dan menggantungnya di pohon bambu. Teman-teman berkumpul di taman.'},
+    {type:'dialog', char:'shizuka', text:'Aku tulis: "Semoga aku bisa bermain piano di konser besar satu hari nanti."'},
+    {type:'dialog', char:'gian', text:'Aku tulis: "Semoga aku bisa menyanyi dan orang-orang benar-benar menyukainya." '+em('(berbisik)')+'... jangan ada yang baca itu ya!'},
+    {type:'dialog', char:'suneo', text:'Aku tulis: "Semoga aku punya teman yang benar-benar tulus." '+em('(serius, tidak pamer kali ini)')},
+    {type:'dialog', char:'nobita', text:'Aku tulis: "Semoga Doraemon tetap bersamaku selamanya."'},
+    {type:'narration', text:'Doraemon membaca itu dan diam sejenak. Matanya terasa sedikit berkaca — walaupun secara teknis robot tidak bisa menangis.'},
+    {type:'dialog', char:'doraemon', text:'...Nobita-kun.'},
+    {type:'dialog', char:'nobita', text:'Apa? Kamu kenapa?'},
+    {type:'dialog', char:'doraemon', text:'Bukan apa-apa. '+em('(mengeluarkan alat kecil)')+'... Ini '+g('Peluncur Harapan')+'— bisa mengirim kertas harapan kalian tepat ke bintang Vega dan Altair yang katanya bersatu malam ini.'},
+    {type:'narration', text:'Satu per satu, kertas harapan mereka terbang ke atas — bukan jatuh, tapi naik, terus naik, berpendar kecil seperti kunang-kunang hingga menghilang di antara bintang-bintang.'},
+    {type:'dialog', char:'shizuka', text:'Indah sekali...'},
+    {type:'dialog', char:'nobita', text:'Doraemon... harapanmu apa?'},
+    {type:'dialog', char:'doraemon', text:'Sudah tertulis. '+em('(tersenyum)')},
+    {type:'dialog', char:'nobita', text:'Apa isinya?'},
+    {type:'dialog', char:'doraemon', text:'"Semoga Nobita menemukan jalannya — dan tersenyum sepanjang jalan itu." 💙✨'},
+  ]
+},
+{
+  id: 31, title: 'Kapal Selam di Kolam', subtitle: 'Petualangan Bawah Air Mini',
+  tags: ['Kapal Selam','Air','Gadget','Petualangan'], chars: ['doraemon','nobita','shizuka'],
+  synopsis: 'Doraemon mengecilkan mereka dan mereka menyelami kolam ikan kecil dengan kapal selam mini ajaib.',
+  content: [
+    {type:'narration', text:'Dengan '+g('Sinar Pengecil')+'dan kapal selam seukuran pensil yang bisa mengembang, Doraemon mengajak Nobita dan Shizuka menyelami kolam ikan di taman.'},
+    {type:'dialog', char:'nobita', text:'KITA SEKECIL IKAN!!! LIHAT IKAN-IKANNYA GEDE BANGET!!!'},
+    {type:'dialog', char:'shizuka', text:'Indah sekali dari sini... dasar kolam kelihatan seperti lautan sungguhan!'},
+    {type:'dialog', char:'doraemon', text:'Bagi ikan-ikan ini, kolam ini memang lautan bagi mereka. Perspektif itu segalanya, teman-teman.'},
+    {type:'narration', text:'Seekor ikan koi besar berenang melewati kapal selam mereka, matanya yang besar menatap penasaran.'},
+    {type:'dialog', char:'nobita', text:'Dia mau makan kita!!'},
+    {type:'dialog', char:'doraemon', text:'Tidak, dia hanya penasaran. Ikan koi adalah hewan yang tenang dan damai.'},
+    {type:'dialog', char:'shizuka', text:'Bayangkan kalau setiap hari kita bisa melihat dunia dari perspektif yang berbeda... kita akan jadi pribadi yang lebih bijak. 🐟'},
+    {type:'dialog', char:'doraemon', text:'Itulah kenapa petualangan itu penting. Bukan hanya untuk bersenang-senang — tapi untuk membuka mata hati. 🌊'},
+  ]
+},
+{
+  id: 32, title: 'Taman Bunga Ajaib', subtitle: 'Kebun di Dalam Kantong',
+  tags: ['Alam','Bunga','Gadget','Keindahan'], chars: ['doraemon','nobita','shizuka','mama'],
+  synopsis: 'Doraemon mengeluarkan benih ajaib yang tumbuh dalam hitungan detik. Nobita menanam kebun bunga untuk ibunya.',
+  content: [
+    {type:'narration', text:'Nobita ingat Mama pernah bilang ia rindu punya taman bunga seperti dulu sebelum mereka pindah ke apartemen kecil.'},
+    {type:'dialog', char:'nobita', text:'Doraemon... ada nggak benih yang bisa tumbuh cepat? Aku mau bikin taman buat Mama.'},
+    {type:'dialog', char:'doraemon', text:em('(senyum hangat)')+'... Ini '+g('Benih Kilat')+'! Tanam, siram, dan dalam 10 menit mekar penuh!'},
+    {type:'narration', text:'Nobita menanam dengan serius di pot besar di halaman. 10 menit kemudian, kebun mini penuh bunga berwarna-warni mekar indah.'},
+    {type:'dialog', char:'mama', text:em('(muncul dan terdiam melihat kebun bunga)')+'... Ini... Nobita yang buat?'},
+    {type:'dialog', char:'nobita', text:'Untuk Mama. Kata Mama dulu suka bunga-bungaan...'},
+    {type:'narration', text:'Mama tidak berkata apa-apa. Hanya memeluk Nobita dengan erat — lebih erat dari biasanya.'},
+    {type:'dialog', char:'doraemon', text:em('(melihat dari kejauhan, berbisik)')+'... Itu bukan gadget yang menciptakan momen tadi. Itu hati Nobita. 💐'},
+  ]
+},
+{
+  id: 33, title: 'Cermin Masa Depan', subtitle: 'Melihat Diri di Masa Datang',
+  tags: ['Masa Depan','Cermin','Motivasi','Emosional'], chars: ['doraemon','nobita'],
+  synopsis: 'Doraemon menunjukkan cermin yang memperlihatkan wujud seseorang 20 tahun ke depan berdasarkan pilihan yang mereka buat hari ini.',
+  content: [
+    {type:'narration', text:'Doraemon mengeluarkan '+g('Cermin Masa Depan Bercabang')+'— tidak menampilkan satu masa depan, tapi DUA: masa depan jika Nobita terus bermalas-malasan, dan masa depan jika ia mulai berusaha.'},
+    {type:'dialog', char:'doraemon', text:'Siap melihat?'},
+    {type:'dialog', char:'nobita', text:'...Siap.'},
+    {type:'narration', text:'Di sisi kiri cermin: Nobita yang kusut, sendirian, wajah lelah tanpa arah. Di sisi kanan: Nobita yang tersenyum hangat, bersama keluarga, dengan tangan-tangan kecil anaknya yang merangkul.'},
+    {type:'dialog', char:'nobita', text:'...Yang kanan itu aku?'},
+    {type:'dialog', char:'doraemon', text:'Bisa jadi kamu. Semua bergantung pada pilihan yang kamu buat mulai detik ini.'},
+    {type:'dialog', char:'nobita', text:'...Aku mau jadi yang kanan. Sungguh.'},
+    {type:'dialog', char:'doraemon', text:'Aku tahu. Makanya aku di sini. Selalu. 💙'},
+  ]
+},
+{
+  id: 34, title: 'Hari Tanpa Doraemon', subtitle: 'Satu Hari Mandiri',
+  tags: ['Kemandirian','Emosional','Motivasi','Nobita'], chars: ['nobita','mama','gian','shizuka'],
+  synopsis: 'Doraemon pergi sehari untuk pemeliharaan rutin. Nobita harus menjalani hari tanpa gadget sama sekali. Hasilnya mengejutkan dirinya sendiri.',
+  content: [
+    {type:'narration', text:'Doraemon harus kembali ke abad ke-22 untuk pemeliharaan rutin sehari. Nobita mendapati dirinya benar-benar sendirian.'},
+    {type:'dialog', char:'nobita', text:em('(duduk di kamar, menatap laci kosong)')+'... Aku harus ngapain kalau tanpa Doraemon?'},
+    {type:'narration', text:'Tapi kemudian, sesuatu terjadi. Nobita mengingat pelajaran matematika yang diajarkan Doraemon dan berhasil mengerjakan PR sendiri. Ia membantu Mama belanja tanpa diminta. Ia mengajak Shizuka bermain tanpa rencana Doraemon.'},
+    {type:'dialog', char:'shizuka', text:'Nobita-kun, kamu terlihat berbeda hari ini.'},
+    {type:'dialog', char:'nobita', text:'Berbeda gimana?'},
+    {type:'dialog', char:'shizuka', text:'Lebih... percaya diri.'},
+    {type:'dialog', char:'gian', text:em('(lewat)')+'... Hei Nobita, tadi PR matematikamu bener semua kata Sensei.'},
+    {type:'dialog', char:'nobita', text:'...Serius?'},
+    {type:'narration', text:'Malam itu, saat Doraemon kembali, Nobita sudah tidur dengan senyum di wajahnya. Doraemon membaca catatan kecil di meja:'},
+    {type:'narration', text:'"Doraemon, hari ini aku lakukan sendiri. Dan ternyata aku bisa. Makasih udah percaya. —Nobita"'},
+    {type:'dialog', char:'doraemon', text:em('(tersenyum, berbisik di ruang gelap)')+'... Itulah yang selalu aku tunggu, Nobita-kun. 💙'},
+  ]
+},
+{
+  id: 35, title: 'Robot Musuh Menjadi Kawan', subtitle: 'Persahabatan Lintas Batas',
+  tags: ['Robot','Persahabatan','Konflik','Perdamaian'], chars: ['doraemon','nobita','gian'],
+  synopsis: 'Sebuah robot nakal dari lab jahat menyusup ke Nerima. Alih-alih dilawan, Doraemon justru memilih untuk berteman dengannya.',
+  content: [
+    {type:'narration', text:'Sebuah robot kecil berwarna hitam dengan mata merah muncul di taman, merusak bunga-bunga dan mengganggu anak-anak.'},
+    {type:'dialog', char:'gian', text:'ROBOT ITU JAHAT! LAWAN!'},
+    {type:'dialog', char:'nobita', text:'Doraemon, keluarkan senjata— '},
+    {type:'dialog', char:'doraemon', text:'Tunggu. '+em('(melangkah ke depan pelan-pelan)')+'... Hei kamu. Kamu baik-baik saja?'},
+    {type:'narration', text:'Robot hitam itu terdiam. Matanya yang merah berkedip-kedip.'},
+    {type:'dialog', char:'doraemon', text:'Kamu bukan jahat. Kamu takut. Bukan?'},
+    {type:'narration', text:'Robot kecil itu mengeluarkan suara kecil — bukan ancaman, tapi lebih seperti isak tangis mekanik.'},
+    {type:'dialog', char:'nobita', text:'...Dia menangis?'},
+    {type:'dialog', char:'doraemon', text:'Dia dibuang oleh penciptanya karena dianggap gagal. Dia tidak tahu cara berinteraksi selain dengan cara yang diajarkan — kekerasan. Tapi itu bisa diubah.'},
+    {type:'narration', text:'Doraemon duduk di depan robot itu dan mulai bicara pelan. Satu jam kemudian, robot hitam itu duduk di samping Doraemon dengan mata yang berubah jadi kuning — tanda damai.'},
+    {type:'dialog', char:'nobita', text:'...Doraemon. Kamu tidak pernah menyerah pada siapapun ya.'},
+    {type:'dialog', char:'doraemon', text:'Karena setiap makhluk berhak mendapat kesempatan kedua. Bahkan robot. 🤖'},
+  ]
+},
+{
+  id: 36, title: 'Lagu Persahabatan', subtitle: 'Konser Dadakan di Taman',
+  tags: ['Musik','Persahabatan','Festival','Mengharukan'], chars: ['doraemon','nobita','shizuka','gian','suneo'],
+  synopsis: 'Shizuka bermain piano, Gian menyanyi (dengan baik, karena gadget), dan teman-teman membuat konser kecil yang luar biasa di taman.',
+  content: [
+    {type:'narration', text:'Doraemon mengeluarkan '+g('Mikrofon Pemoles Suara')+'— mengubah siapapun yang berbicara ke dalamnya menjadi penyanyi berbakat.'},
+    {type:'dialog', char:'gian', text:'...SERIUS?! Kalau aku nyanyi pakai ini, suaraku jadi bagus?!'},
+    {type:'dialog', char:'doraemon', text:'Dijamin.'},
+    {type:'narration', text:'Shizuka memainkan piano portable yang dibawa Doraemon. Gian memegang mikrofon dan mulai menyanyi. Dan untuk pertama kalinya dalam sejarah... suaranya indah.'},
+    {type:'dialog', char:'suneo', text:'...Gian... itu... enak didengar?!'},
+    {type:'dialog', char:'nobita', text:'AKU TIDAK MENYANGKA PERNAH BILANG INI TAPI: GIAN KAMU BAGUS!!'},
+    {type:'dialog', char:'gian', text:em('(menangis haru sambil menyanyi)')+'... Ini... ini suara yang aku impikan...!'},
+    {type:'narration', text:'Anak-anak lain dari taman berkumpul. Orang tua yang lewat berhenti dan mendengarkan. Konser dadakan itu berlangsung satu jam penuh.'},
+    {type:'dialog', char:'doraemon', text:'Lihat, Nobita-kun. Ini yang terjadi kalau semua orang diberi kesempatan untuk menunjukkan versi terbaik dari diri mereka.'},
+    {type:'dialog', char:'nobita', text:'...Indah ya.'},
+    {type:'dialog', char:'doraemon', text:'Sangat. 🎵'},
+  ]
+},
+{
+  id: 37, title: 'Petualangan di Dunia Buku Komik', subtitle: 'Masuk ke Dalam Manga!',
+  tags: ['Komik','Dunia Fantasi','Petualangan','Lucu'], chars: ['doraemon','nobita','gian'],
+  synopsis: 'Nobita dan Gian masuk ke dalam komik superhero favorit mereka. Menjadi pahlawan ternyata tidak semudah kelihatannya.',
+  content: [
+    {type:'narration', text:'Nobita sedang membaca komik superhero "IRON HERO" ketika Doraemon mengeluarkan '+g('Stempel Masuk Buku')+'yang sudah dipakai sebelumnya.'},
+    {type:'dialog', char:'nobita', text:'Doraemon! Aku dan Gian mau masuk komik ini!'},
+    {type:'dialog', char:'gian', text:'Oh! Boleh juga! Aku ingin jadi Iron Hero!'},
+    {type:'dialog', char:'doraemon', text:'Ingat — kalian tidak bisa mengubah cerita!'},
+    {type:'scene', label:'💥 Di Dalam Dunia Komik'},
+    {type:'narration', text:'Mereka masuk ke dunia hitam putih yang bergaya manga. Di hadapan mereka, musuh besar sedang menyerang kota.'},
+    {type:'dialog', char:'nobita', text:'WAAAH! MUSUH BENERAN! IRON HERO MANA?!'},
+    {type:'dialog', char:'gian', text:'ITU DIA!! Tapi dia lagi terjebak di bawah puing-puing!!'},
+    {type:'narration', text:'Karena tidak boleh mengubah cerita, mereka hanya bisa menonton. Tapi karena panik, Gian tanpa sadar mengangkat puing-puing dari Iron Hero — sesuatu yang ADA dalam naskah asli, yang ternyata dilakukan oleh "orang lewat anonim".'},
+    {type:'dialog', char:'iron hero', text:'Terima kasih, orang asing! Berkat kalian aku bisa bangkit!'},
+    {type:'dialog', char:'gian', text:'...Kita... ada di dalam cerita ini?!'},
+    {type:'dialog', char:'nobita', text:'GIAN! KAMU "ORANG LEWAT ANONIM" DI PANEL 47!!!'},
+    {type:'dialog', char:'gian', text:'...HAAAH?!! AKU SUDAH TERKENAL SEJAK LAMA DAN TIDAK TAHU?!!'},
+    {type:'narration', text:'Mereka keluar dari buku sambil tertawa. Gian membeli 10 eksemplar komik itu — di panel 47 memang ada sosok besar dan gagah yang tidak disebutkan namanya.'},
+  ]
+},
+{
+  id: 38, title: 'Es Krim Ajaib yang Membuat Bahagia', subtitle: 'Rasa Kebahagiaan Sejati',
+  tags: ['Makanan','Bahagia','Gadget','Persahabatan'], chars: ['doraemon','nobita','shizuka','gian','suneo'],
+  synopsis: 'Es krim ajaib yang rasanya berbeda untuk tiap orang — disesuaikan dengan kenangan terindah mereka. Momen yang mengharukan.',
+  content: [
+    {type:'narration', text:'Doraemon membawa '+g('Es Krim Memori')+'— rasanya berbeda untuk setiap orang, disesuaikan dengan kenangan paling bahagia mereka.'},
+    {type:'dialog', char:'nobita', text:em('(menggigit)')+'... Ini rasa... dorayaki yang Doraemon selalu kasih setelah aku belajar keras...! 😭'},
+    {type:'dialog', char:'shizuka', text:'Rasa ini... seperti ketika Mama dulu menyanyi untuk aku sebelum tidur... 🎶'},
+    {type:'dialog', char:'gian', text:'...Ini rasa... nasi mama yang bikin di hari ulang tahunku... '+em('(mata berkaca-kaca)')},
+    {type:'dialog', char:'suneo', text:'...Rasa ini... ketika Papa menggendongku di bahu saat kami piknik dulu... sebelum beliau sibuk kerja terus... '+em('(pelan dan serius)')},
+    {type:'narration', text:'Untuk sesaat, lima sekawan itu masing-masing tenggelam dalam kenangannya sendiri. Tidak ada yang berbicara. Hanya suara angin dan rasa manis yang menyimpan waktu.'},
+    {type:'dialog', char:'doraemon', text:'Kebahagiaan terbesar manusia bukan dari hal-hal besar. Tapi dari momen-momen kecil bersama orang yang dicintai. Yang sering terlupakan, tapi tidak pernah benar-benar hilang.'},
+    {type:'dialog', char:'nobita', text:'...Doraemon... rasa esnya kamu apa?'},
+    {type:'dialog', char:'doraemon', text:em('(tersenyum, menggigit esnya)')+'... Rasanya seperti hari pertama aku sampai di kamarmu. Ketika kamu kaget dan jatuh dari kasur. '+em('(tertawa pelan)')+'... Itu kenangan terindahku. 💙'},
+  ]
+},
+{
+  id: 39, title: 'Permainan di Atas Awan', subtitle: 'Olahraga di Langit',
+  tags: ['Olahraga','Awan','Terbang','Tim'], chars: ['doraemon','nobita','shizuka','gian','suneo'],
+  synopsis: 'Doraemon memperkenalkan olahraga dari abad ke-22 yang dimainkan di atas awan. Lebih seru dari olahraga apapun di darat.',
+  content: [
+    {type:'narration', text:'Doraemon mengajak semua teman ke lapangan awan menggunakan Take-copter. Di sana sudah ada '+g('Kit Olahraga Awan')+'yang menampilkan bola cahaya dan gawang melayang.'},
+    {type:'dialog', char:'doraemon', text:'Ini "Sky Ball" — olahraga paling populer di abad ke-22! Tendang bola cahaya ke gawang lawan, tapi kalian semua terbang di udara!'},
+    {type:'dialog', char:'nobita', text:'SERU BANGET!! TIM APA AKU?!'},
+    {type:'dialog', char:'gian', text:'AKU KAPTEN! AKU PALING KUAT!'},
+    {type:'dialog', char:'suneo', text:'Aku mau jadi penyerang! Strategis!'},
+    {type:'narration', text:'Pertandingan berlangsung luar biasa — mengejar bola di udara, menyelam ke bawah awan untuk menghindar, dan tendangan dari ketinggian 500 meter. Nobita bahkan berhasil mencetak satu gol karena bola nyasar ke gawangnya sendiri... dari sisi yang tepat.'},
+    {type:'dialog', char:'nobita', text:'GOL!! AAAAAKU GOL!!! Ehm, aku memang tujuin ke sana~'},
+    {type:'dialog', char:'gian', text:'...Itu kebetulan.'},
+    {type:'dialog', char:'nobita', text:'TETAP GOL!!'},
+    {type:'dialog', char:'doraemon', text:'Bagaimanapun caranya, yang penting semangat! 🌤️⚽'},
+  ]
+},
+{
+  id: 40, title: 'Robot Jahat dari Masa Depan', subtitle: 'Misi Penting Doraemon',
+  tags: ['Aksi','Masa Depan','Bahaya','Perlindungan'], chars: ['doraemon','nobita','dorami'],
+  synopsis: 'Sebuah robot jahat dari masa depan datang untuk menculik Nobita. Doraemon harus melindungi sahabatnya dengan segala yang ia punya.',
+  content: [
+    {type:'narration', text:'Malam yang sepi tiba-tiba berubah mencekam saat laci meja bergetar keras dan sebuah robot besar berwarna merah gelap muncul — bukan Dorami, bukan siapapun yang dikenal.'},
+    {type:'dialog', char:'robot jahat', text:'TARGET TERIDENTIFIKASI: NOBI NOBITA. MISI: PENCULIKAN UNTUK MENGUBAH GARIS WAKTU.'},
+    {type:'dialog', char:'nobita', text:'DORAEMON!!!'},
+    {type:'dialog', char:'doraemon', text:'NOBITA BERLINDUNG DI BALIK MEJA! JANGAN BERGERAK!'},
+    {type:'narration', text:'Doraemon menghadapi robot itu sendiri — mengeluarkan berbagai gadget pelindung: '+g('Perisai Cahaya')+', '+g('Jaring Listrik')+', dan '+g('Bom Beku')+'satu per satu.'},
+    {type:'dialog', char:'doraemon', text:'Kamu tidak akan menyentuh Nobita-kun selama aku masih berdiri!!'},
+    {type:'narration', text:'Pertempuran singkat yang brutal. Doraemon berhasil menjebak robot itu dalam '+g('Kubus Beku')+'— namun tubuhnya mengalami kerusakan minor.'},
+    {type:'dialog', char:'nobita', text:'DORAEMON!! Kamu terluka?!'},
+    {type:'dialog', char:'doraemon', text:'...Hanya kerusakan kecil. Tenang. '+em('(senyum payah)')},
+    {type:'dialog', char:'dorami', text:em('(muncul dari laci)')+'... Kak Doraemon! Aku sudah panggil penjaga waktu abad ke-22! Robot itu akan dibawa kembali.'},
+    {type:'dialog', char:'nobita', text:'...Doraemon... kamu bisa saja kabur tadi. Kenapa tidak kabur?'},
+    {type:'dialog', char:'doraemon', text:'Kabur kemana? Tugasku ada di sini. '+em('(memandang Nobita)')+'... Di sisimu. Selalu. 💙'},
+  ]
+},
+{
+  id: 41, title: 'Pelajaran dari Bintang Jauh', subtitle: 'Alien yang Tersesat',
+  tags: ['Alien','Luar Angkasa','Persahabatan','Petualangan'], chars: ['doraemon','nobita','shizuka'],
+  synopsis: 'Makhluk asing kecil tersesat di taman Nerima. Nobita dan Doraemon membantu mengembalikannya ke planet asalnya.',
+  content: [
+    {type:'narration', text:'Di tengah taman, Nobita menemukan makhluk kecil bercahaya yang tidak bisa berbicara tapi memancarkan emosi melalui cahaya tubuhnya — biru saat sedih, kuning saat senang.'},
+    {type:'dialog', char:'nobita', text:'Doraemon... ini makhluk dari mana?!'},
+    {type:'dialog', char:'doraemon', text:em('(memindai dengan alat)')+'... Dari sistem bintang Kepler-452b. Sekitar 1.400 tahun cahaya dari Bumi. Kecil tapi... cerdas. Sangat cerdas.'},
+    {type:'dialog', char:'shizuka', text:'Dia mengeluarkan cahaya biru... Dia takut?'},
+    {type:'dialog', char:'doraemon', text:'Sedih. Dan kehilangan arah.'},
+    {type:'dialog', char:'nobita', text:'Aku juga pernah ngerasa gitu. '+em('(duduk di samping makhluk itu, tersenyum pelan)')+'... Hei. Kami teman. Tidak bahaya.'},
+    {type:'narration', text:'Makhluk itu bercahaya kuning — perlahan, lalu makin terang.'},
+    {type:'narration', text:'Menggunakan alat navigasi antariksa, Doraemon membantu makhluk itu mengirim sinyal ke kapalnya yang ternyata parkir di balik Bulan.'},
+    {type:'dialog', char:'nobita', text:'Sebelum pergi... terima kasih ya. Karena kamu, aku belajar bahwa kadang yang dibutuhkan seseorang yang tersesat itu cuma seseorang yang mau duduk menemani.'},
+    {type:'narration', text:'Makhluk itu bersinar kuning cerah sekali, lalu terbang ke atas dan menghilang dalam cahaya. Di langit malam, sebuah bintang baru terlihat berkedip lebih terang dari biasanya.'},
+    {type:'dialog', char:'doraemon', text:'Dia berterima kasih. 🌟'},
+    {type:'dialog', char:'shizuka', text:'Bahasa universal yang paling indah adalah kebaikan. Tidak perlu kamus. ✨'},
+  ]
+},
+{
+  id: 42, title: 'Mesin Pembuatan Kenangan', subtitle: 'Hari yang Abadi',
+  tags: ['Kenangan','Gadget','Emosional','Waktu'], chars: ['doraemon','nobita','shizuka','gian','suneo','mama','papa'],
+  synopsis: 'Doraemon memiliki gadget yang bisa mengabadikan momen menjadi kristal kenangan yang bisa dilihat kembali kapan saja.',
+  content: [
+    {type:'narration', text:'Doraemon mengeluarkan '+g('Kristal Kenangan')+'— benda kecil transparan yang jika dipegang saat momen indah terjadi, akan menyimpan momen itu selamanya dan bisa diputar ulang.'},
+    {type:'dialog', char:'nobita', text:'Momen apa yang mau kita simpan?'},
+    {type:'dialog', char:'doraemon', text:'Hari ini saja. Kita habiskan hari ini bersama semua orang yang berarti, dan simpan semuanya.'},
+    {type:'narration', text:'Seharian penuh, mereka berkumpul: makan siang bersama Mama dan Papa Nobita, bermain di taman, menonton matahari terbenam dari bukit kecil, dan tertawa sampai perut sakit.'},
+    {type:'dialog', char:'papa', text:'Ini... hari yang tidak biasa. Kita biasanya sibuk sendiri-sendiri.'},
+    {type:'dialog', char:'mama', text:'Ya. Ini menyenangkan. Kita harus lebih sering begini.'},
+    {type:'dialog', char:'gian', text:'Kalau ada kentang goreng lagi, aku mau ikut lagi kapanpun.'},
+    {type:'dialog', char:'suneo', text:'...Aku juga. '+em('(tulus)')},
+    {type:'narration', text:'Saat matahari terbenam, Doraemon mengaktifkan semua kristal kenangan yang dibawa. Tiap orang mendapat satu — berisi kilatan momen terbaik hari itu.'},
+    {type:'dialog', char:'nobita', text:'Doraemon... ini buat apa? Kita kan udah ingat hari ini.'},
+    {type:'dialog', char:'doraemon', text:'Memori manusia bisa pudar. '+em('(menyerahkan satu kristal ke Nobita)')+'... Tapi ini tidak akan. 50 tahun lagi, ketika kamu sudah tua dan rambut sudah putih... pegang ini, dan hari ini akan terasa seperti kemarin. 💙'},
+  ]
+},
+{
+  id: 43, title: 'Pelangi Buatan Doraemon', subtitle: 'Hadiah untuk Seluruh Kota',
+  tags: ['Pelangi','Kebaikan','Kota','Komunitas'], chars: ['doraemon','nobita','shizuka','gian','suneo'],
+  synopsis: 'Setelah hujan deras yang membuat kota sedih, Doraemon membuat pelangi raksasa melengkung di atas Nerima sebagai hadiah untuk semua orang.',
+  content: [
+    {type:'narration', text:'Hujan deras mengguyur Nerima selama tiga hari tanpa henti. Seluruh kota tampak kelabu dan orang-orang terlihat murung.'},
+    {type:'dialog', char:'nobita', text:'Tiga hari hujan... semua orang di luar kelihatan sedih. Pedagang es krim tidak bisa jualan, anak-anak tidak bisa main di luar...'},
+    {type:'dialog', char:'doraemon', text:'...Kalau begitu, mari kita beri hadiah untuk seluruh Nerima.'},
+    {type:'narration', text:'Doraemon mengeluarkan '+g('Generator Pelangi Raksasa')+'dan naik ke atap gedung tertinggi bersama teman-teman. Saat hujan berhenti sebentar, ia mengaktifkan alat itu.'},
+    {type:'narration', text:'Sebuah pelangi luar biasa besar — jauh lebih terang dan lebar dari pelangi biasa — melengkung megah di atas seluruh kota Nerima. Warnanya begitu vivid hingga orang-orang di jalan langsung berhenti dan mendongak.'},
+    {type:'dialog', char:'shizuka', text:'Lihat... semua orang keluar! Semua senyum!'},
+    {type:'dialog', char:'gian', text:'...Satu pelangi bisa bikin seluruh kota senang?'},
+    {type:'dialog', char:'doraemon', text:'Satu kebaikan kecil bisa membuat banyak orang tersenyum. Kebaikan itu menyebar lebih cepat dari berita manapun.'},
+    {type:'dialog', char:'nobita', text:'Doraemon... terima kasih sudah selalu memikirkan tidak hanya kita, tapi orang-orang di sekitar kita juga.'},
+    {type:'dialog', char:'doraemon', text:'Itu yang diajarkan oleh orang-orang baik yang pernah ada di hidupku. '+em('(memandang Nobita dan teman-teman)')+'... Termasuk kalian. 🌈'},
+  ]
+},
+{
+  id: 44, title: 'Satu Keinginan Terakhir', subtitle: 'Doraemon Harus Pergi?',
+  tags: ['Emosional','Perpisahan','Persahabatan','Hati'], chars: ['doraemon','nobita'],
+  synopsis: 'Rumor datang bahwa Doraemon harus kembali ke masa depan karena "misi berhasil". Malam sebelum kepergiannya, Nobita dan Doraemon berbicara dari hati ke hati.',
+  content: [
+    {type:'narration', text:'Malam itu, Doraemon duduk di samping jendela, menatap langit berbintang. Nobita, yang biasanya sudah tidur jam segini, justru duduk di sebelahnya.'},
+    {type:'dialog', char:'nobita', text:'Doraemon... benarkah kabar itu? Kamu harus kembali?'},
+    {type:'dialog', char:'doraemon', text:'...Sewashi memang sudah kirim pesan. Katanya misi sudah berhasil — hidupmu di masa depan sudah jauh lebih baik dari prediksi awal.'},
+    {type:'dialog', char:'nobita', text:'...Jadi kamu pergi?'},
+    {type:'dialog', char:'doraemon', text:'Belum diputuskan. Tapi... mungkin.'},
+    {type:'narration', text:'Hening panjang. Hanya suara jangkrik di luar.'},
+    {type:'dialog', char:'nobita', text:'Doraemon... aku mau minta satu hal.'},
+    {type:'dialog', char:'doraemon', text:'Apa?'},
+    {type:'dialog', char:'nobita', text:'Jangan pakai gadget untuk ini. Aku mau bicara orang ke orang. Robot ke manusia. Apapun yang ada di antara kita dua. '+em('(suara bergetar)')+'... Kamu adalah teman terbaikku. Bukan karena gadgetmu. Tapi karena kamu. Kamu yang sabar, yang tidak pernah menyerah padaku, yang percaya pada aku bahkan saat aku tidak percaya pada diri sendiri.'},
+    {type:'dialog', char:'doraemon', text:'...Nobita-kun.'},
+    {type:'dialog', char:'nobita', text:'Aku tahu aku masih banyak kurangnya. Masih malas, masih sering bikin masalah. Tapi aku akan terus berusaha. Karena aku ingin, suatu hari nanti, kamu bisa bilang: "Sekarang aku bangga padamu, Nobita." Tanpa "tapi". Tanpa "hampir".'},
+    {type:'dialog', char:'doraemon', text:em('(diam lama. Kemudian, pelan)')+'... Nobita-kun. Aku sudah bilang itu. Berkali-kali. Mungkin kamu tidak menyadarinya. Tapi aku sudah bangga padamu sejak lama. 💙'},
+    {type:'dialog', char:'nobita', text:'...Kamu serius?'},
+    {type:'dialog', char:'doraemon', text:'Serius. Dan apapun yang terjadi besok — kamu tidak akan sendirian. Seluruh kenangan yang kita buat... itu abadi. Tidak ada mesin waktu yang bisa mengambilnya.'},
+    {type:'narration', text:'Malam itu, dua sahabat duduk bersama di tepi jendela, tidak berbicara lagi. Hanya duduk. Merasakan momen yang tidak perlu kata-kata.'},
+  ]
+},
+{
+  id: 45, title: 'Selamanya Bersama', subtitle: 'Akhir yang Baru',
+  tags: ['Finale','Persahabatan','Emosional','Harapan'], chars: ['doraemon','nobita','shizuka','gian','suneo','mama','papa','dorami'],
+  synopsis: 'Episode penutup. Semua berkumpul untuk merayakan perjalanan panjang mereka. Doraemon memutuskan sesuatu yang mengejutkan semua orang.',
+  content: [
+    {type:'narration', text:'Hari yang cerah. Seluruh teman-teman dan keluarga Nobita berkumpul di taman belakang rumahnya — seperti ada sesuatu yang akan diumumkan.'},
+    {type:'dialog', char:'dorami', text:'Kak Doraemon sudah menerima surat resmi dari Kementerian Waktu abad ke-22. Mereka memanggilnya kembali. Misi dinyatakan selesai. '+em('(suara sedikit bergetar)')},
+    {type:'dialog', char:'gian', text:'...Doraemon... pergi?'},
+    {type:'dialog', char:'suneo', text:'Tapi... kami belum siap.'},
+    {type:'dialog', char:'shizuka', text:'Apakah ada cara lain...?'},
+    {type:'dialog', char:'doraemon', text:'Ada yang ingin aku sampaikan kepada semua orang. '+em('(melangkah ke depan, wajah tenang dan hangat)')},
+    {type:'narration', text:'Semua terdiam. Bahkan angin terasa berhenti sesaat.'},
+    {type:'dialog', char:'doraemon', text:'Aku datang ke sini dengan satu misi: membuat masa depan Nobita lebih baik. Tapi yang terjadi adalah... KALIAN semua yang membuat hidupku lebih bermakna. Nobita yang mengajariku arti perjuangan. Shizuka yang mengajariku ketulusan. Gian yang mengajariku keberanian tersembunyi. Suneo yang mengajariku bahwa di balik kesombongan selalu ada kerentanan yang butuh dimengerti. Dan Mama, Papa — yang menunjukkan bahwa keluarga itu bukan tentang kesempurnaan, tapi tentang mau ada satu sama lain.'},
+    {type:'dialog', char:'nobita', text:'Doraemon...'},
+    {type:'dialog', char:'doraemon', text:'Aku sudah mengirim balasan ke Kementerian Waktu. '+em('(senyum lebar, mata bersinar biru cerah)')+'... Aku memilih untuk tetap tinggal. Selama Nobita-kun masih ada yang perlu dipelajari — dan selama teman-teman masih butuh teman untuk petualangan berikutnya.'},
+    {type:'narration', text:'Sepi sesaat — lalu tawa dan sorak ramai membelah taman.'},
+    {type:'dialog', char:'nobita', text:'DORAEMON!!! '+em('(berlari memeluk Doraemon erat-erat)')+'... Kamu tidak jadi pergi!!'},
+    {type:'dialog', char:'doraemon', text:'Hei hei — aku tidak bisa bernapas— '+em('(tertawa)')+'... baiklah, baiklah. Aku di sini. Aku di sini.'},
+    {type:'dialog', char:'gian', text:'YEEEEESS!! DORAEMON TETAP ADA!!'},
+    {type:'dialog', char:'shizuka', text:em('(menghapus air mata sambil tersenyum)')+'... Terima kasih, Doraemon-kun.'},
+    {type:'dialog', char:'suneo', text:'...Kali ini aku tidak punya kata-kata sombong. Cukup: terima kasih.'},
+    {type:'dialog', char:'dorami', text:'Kak Doraemon... kamu memilih dengan tepat. '+em('(senyum bangga)') +'... Aku akan lapor ke Sewashi.'},
+    {type:'dialog', char:'mama', text:'Kalau begitu — sudah siap makan siang?! Mama sudah masak banyak untuk merayakan!'},
+    {type:'narration', text:'Mereka semua duduk bersama di bawah langit biru Nerima yang selalu sama. Makanan tersaji, tawa mengisi udara, dan di antara semua momen itu — Doraemon duduk di tengah, dikelilingi oleh orang-orang yang ia cintai.'},
+    {type:'dialog', char:'doraemon', text:em('(dalam hati, memandang semua temannya)')+'... Abad ke-22 membuatku, tapi abad ke-20 ini yang mengajariku cara hidup. Nobita-kun... terima kasih sudah mengizinkan aku jadi bagian dari hidupmu.'},
+    {type:'dialog', char:'nobita', text:em('(melirik Doraemon, senyum kecil)')+'... Hey, Doraemon.'},
+    {type:'dialog', char:'doraemon', text:'Apa?'},
+    {type:'dialog', char:'nobita', text:'Petualangan berikutnya... ke mana?'},
+    {type:'dialog', char:'doraemon', text:em('(tangan masuk ke kantong ajaib, senyum paling lebar yang pernah ada)')+'... Kamu yang pilih. 💙🚀'},
+    {type:'narration', text:'Dan petualangan itu — seperti persahabatan mereka — tidak pernah benar-benar berakhir. Selalu ada laci baru untuk dibuka, langit baru untuk dijelajahi, dan kenangan baru untuk dirajut bersama. TAMAT — tapi hanya untuk sementara.'},
+  ]
+}
+];
+
+// =============================================
+// RENDER ENGINE
+// =============================================
+let currentEp = 1;
+
+function charDef(id) { return CHARS[id] || CHARS.narrator; }
+
+function renderAvatar(charId) {
+  const c = charDef(charId);
+  return `<div class="char-avatar av-${c.cls}" title="${c.label}">${c.emoji}</div>`;
+}
+
+function renderBubble(charId, text) {
+  const c = charDef(charId);
+  return `<div class="bubble bubble-${c.cls}">${text}</div>`;
+}
+
+function renderDialog(item, right=false) {
+  const c = charDef(item.char);
+  return `
+    <div class="dialog-block ${right?'right':''}">
+      ${renderAvatar(item.char)}
+      <div class="dialog-body">
+        <div class="dialog-name name-${c.cls}">${c.label}</div>
+        ${renderBubble(item.char, item.text)}
+      </div>
+    </div>`;
+}
+
+function renderContent(content) {
+  return content.map(item => {
+    if (item.type === 'narration') {
+      return `<div class="narration">${item.text}</div>`;
+    }
+    if (item.type === 'scene') {
+      return `<div class="scene-break"><span class="scene-label">${item.label}</span></div>`;
+    }
+    if (item.type === 'dialog') {
+      const rightChars = ['mama','papa','sensei','suneo','gian'];
+      const right = rightChars.includes(item.char);
+      return renderDialog(item, right);
+    }
+    return '';
+  }).join('');
+}
+
+function renderChips(chars) {
+  return chars.map(id => {
+    const c = charDef(id);
+    return `<div class="char-chip">
+      <div class="chip-avatar av-${c.cls}">${c.emoji}</div>
+      <span style="color:${c.chipColor}">${c.label}</span>
+    </div>`;
+  }).join('');
+}
+
+function buildEpPage(ep) {
+  const prev = EPISODES.find(e => e.id === ep.id - 1);
+  const next = EPISODES.find(e => e.id === ep.id + 1);
+
+  const navHTML = `
+    <div class="ep-nav">
+      ${prev ? `<button class="nav-btn" onclick="showEpisode(${prev.id})">
+        <span class="nav-arrow">←</span>
+        <div class="nav-info">
+          <span class="nav-label">Episode Sebelumnya</span>
+          <span class="nav-ep-title">Ep.${prev.id} — ${prev.title}</span>
+        </div>
+      </button>` : '<div></div>'}
+      ${next ? `<button class="nav-btn next" onclick="showEpisode(${next.id})">
+        <div class="nav-info" style="text-align:right">
+          <span class="nav-label">Episode Berikutnya</span>
+          <span class="nav-ep-title">Ep.${next.id} — ${next.title}</span>
+        </div>
+        <span class="nav-arrow">→</span>
+      </button>` : `<div class="nav-btn" style="justify-content:center;color:var(--gold)">🎉 Selesai! Terima Kasih!</div>`}
+    </div>`;
+
+  return `
+    <div class="ep-hero">
+      <div class="ep-label">Episode ${ep.id} dari ${EPISODES.length}</div>
+      <h1 class="ep-heading">「${ep.title}」<br><span>${ep.subtitle}</span></h1>
+      <div class="ep-meta">
+        <div class="ep-meta-item">🎬 <strong>Ep.${String(ep.id).padStart(2,'0')}</strong></div>
+        <div class="dot"></div>
+        <div class="ep-meta-item">📖 ${ep.synopsis.split(' ').length * 2} menit baca</div>
+        <div class="dot"></div>
+        ${ep.tags.map(t=>`<div class="ep-meta-item" style="background:rgba(245,200,66,0.08);padding:2px 8px;border-radius:6px;border:1px solid rgba(245,200,66,0.15)">#${t}</div>`).join('')}
+      </div>
+      <div class="char-chips">${renderChips(ep.chars)}</div>
+    </div>
+
+    <div class="story-wrap">
+      <div class="section-label">📖 Sinopsis</div>
+      <div class="narration" style="margin-bottom:28px">${ep.synopsis}</div>
+
+      <div class="section-label">🎭 Cerita</div>
+      ${renderContent(ep.content)}
+
+      <div class="ep-end">
+        <div class="ep-end-icon">🌟</div>
+        <div class="ep-end-text">— Akhir Episode ${ep.id} —</div>
+        <div class="ep-end-sub">${ep.title} · ${ep.subtitle}</div>
+      </div>
+    </div>
+
+    ${navHTML}`;
+}
+
+function buildSidebar() {
+  const list = document.getElementById('ep-list');
+  list.innerHTML = EPISODES.map(ep => `
+    <div class="ep-item ${ep.id === currentEp ? 'active' : ''}" id="sidebar-ep-${ep.id}" onclick="showEpisode(${ep.id})">
+      <div class="ep-num">${ep.id}</div>
+      <div class="ep-info">
+        <div class="ep-title-sm">${ep.title}</div>
+        <div class="ep-tag">${ep.subtitle}</div>
+      </div>
+    </div>`).join('');
+}
+
+function showEpisode(id) {
+  currentEp = id;
+  const ep = EPISODES.find(e => e.id === id);
+  if (!ep) return;
+
+  document.getElementById('main-content').innerHTML = buildEpPage(ep);
+  
+  // Update sidebar
+  document.querySelectorAll('.ep-item').forEach(el => el.classList.remove('active'));
+  const sidebarItem = document.getElementById(`sidebar-ep-${id}`);
+  if (sidebarItem) {
+    sidebarItem.classList.add('active');
+    sidebarItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  closeSidebar();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// Scroll to top button
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  btn.classList.toggle('visible', window.scrollY > 300);
+});
+
+// INIT
+buildSidebar();
+showEpisode(1);
+</script>
+</body>
+</html>
